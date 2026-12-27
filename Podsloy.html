@@ -1,0 +1,1559 @@
+<!doctype html><html lang="ru" data-line33><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>3301 · Подслой — Последний рейс</title><style>body{background:#08091a;margin:0}</style></head><body><style>html{overflow-x:clip;background:#050e14;color-scheme:dark}
+body:not(.rainbow-mode){--line:#60eac3;--text:#edfbff;--muted:#9eb8bd;--dim:#346761;--bg:#071216;--panel:#102029;background:radial-gradient(ellipse at 50% 0,#11332f,transparent 62%),#061015;color:var(--text);min-height:100dvh}
+body,textarea,button,select,input{font-family:ui-monospace,'Courier New',monospace}
+main{max-width:650px;gap:10px;padding:14px 12px 32px;width:100%;box-sizing:border-box}
+body:not(.rainbow-mode) main :is(.box,textarea){background:#0d1b23;border:1px solid #284149;border-radius:16px;box-shadow:var(--shade33)}
+body:not(.rainbow-mode) main header.box{background:linear-gradient(90deg,#16343255 1px,transparent 1px),linear-gradient(#16343255 1px,transparent 1px),linear-gradient(145deg,#11332f,#091723);background-size:22px 22px,22px 22px,auto;padding:14px}
+main h1{color:#83f7d1;font-size:clamp(15px,4.4vw,22px);text-shadow:none;letter-spacing:.04em}
+.cap{font-size:clamp(9px,2.4vw,12px);letter-spacing:0;color:#b5d2ca}
+#cube{height:clamp(112px,17vh,165px)}
+body:not(.rainbow-mode) main button,body:not(.rainbow-mode) #kb button{background:#122831;color:#d9f1ee;border:1px solid #30505a;box-shadow:none;border-radius:10px;min-height:38px;cursor:pointer}
+main button:active,#kb button:active{transform:translateY(2px);filter:brightness(1.25)}
+body:not(.rainbow-mode) main button[aria-pressed=true],body:not(.rainbow-mode) #tabs button[aria-pressed=true]{background:#1c473e;border-color:#378b76;color:#8cffd6}
+body:not(.rainbow-mode) main #solve{background:#70ecc0;color:#061d20;border:none;font-size:15px;font-weight:900}
+#status{width:100%;font-size:12px}main textarea#task{background:#08151d;color:white;font:16px/1.5 system-ui;padding:14px;min-height:110px;height:125px;resize:vertical}
+#task::placeholder{color:#98b6c2}#task:focus{outline:2px solid #46c6a0}
+main .modebar,main .primebar{padding:10px 12px;gap:7px}main .primebar{display:flex;flex-wrap:wrap}
+.primebar button{flex:1 1 auto;padding:7px!important;font-size:11px!important}#fpsNow{display:inline-flex;align-items:center;font-size:11px;color:#90c5c3;min-width:32px;cursor:pointer}
+#modehint,#msg,#progress{font:13px/1.45 system-ui;color:#b6d3d2}#msg:empty,#progress:empty{display:none}
+#kb{padding:9px}#keys button{border-radius:6px!important;min-width:0;padding:0;font-size:15px}#keys{gap:4px}
+#menu{z-index:22;max-height:65dvh;overflow:auto}#menu .chips button{font-size:13px}
+body :is(#hub3301,#saga,#zeroGate,#questGate,#arenaGate,.confirm-backdrop){backdrop-filter:none;padding-inline:max(8px,env(safe-area-inset-left));box-sizing:border-box}
+:is(#hub3301,#saga,#zeroGate,#questGate,.confirm-backdrop) :is(section,.quest-panel,.confirm-panel){border-radius:16px;box-shadow:var(--shade33);border-color:#39756c;max-width:100%;box-sizing:border-box}
+:is(#hub3301,#saga,#zeroGate,#questGate,.confirm-backdrop) button{border-radius:10px;touch-action:manipulation;box-shadow:none;min-height:36px}
+:is(#hub3301,#saga,#zeroGate,#questGate) input{font-size:16px;border-radius:10px}
+:is(#saga,#zeroGate,#hub3301) :is(.say,p,.smsg){line-height:1.55;overflow-wrap:anywhere}
+:is(#saga,#zeroGate,#hub3301) section>header{border-bottom:1px solid #375454;padding-bottom:10px}
+:is(#saga,#hub3301) .sbtn{background:linear-gradient(110deg,#142e36,#101e2b);padding:12px;border-color:#3b6769;color:#e8fbf5}
+:is(#hub3301,#saga,#zeroGate,#questGate) canvas{max-width:100%;touch-action:none}
+.toast{border-radius:12px!important;box-shadow:var(--shade33)!important}
+#gfx33{margin:auto;box-sizing:border-box;width:min(94vw,425px);padding:16px;max-height:90dvh;overflow:auto;border:1px solid #42655f;background:#0d1c25;color:#ebfbff;border-radius:18px;font:15px system-ui}
+#gfx33::backdrop{background:#020a10de}#gfx33 header{margin:0 0 12px}#gfx33 small,#gfx33 p{color:#7ae5c4;font:12px monospace}#gfx33 h2{font:700 22px system-ui;margin:6px 0}
+#gfx33 label{display:flex;align-items:center;justify-content:space-between;border-top:1px solid #273b45;min-height:45px;font-size:14px}
+#gfx33 select,#gfx33 button{padding:8px;background:#18323c;color:white;border:1px solid #44656d;border-radius:9px;font:600 13px system-ui;width:auto}
+#gfx33 input{width:23px;height:23px;accent-color:#5febc1}#gfx33 footer{display:flex;gap:6px;margin-top:10px;justify-content:space-between}
+#gfx33 #done33{background:#70ecc0;color:#08202b}
+#meter33{position:fixed;top:max(2px,env(safe-area-inset-top));left:4px;z-index:2147483647;pointer-events:none;border-radius:6px;background:#081119cc;color:#adffd3;font:bold 11px monospace;padding:4px}
+.flat33 *,.flat33 *::before,.flat33 *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+.plain33 :is(#rain,#questRain,#prismArt){display:none!important}
+html:is([data-level="0"],[data-level="1"]) body *{text-shadow:none!important;box-shadow:none!important;backdrop-filter:none!important}
+html:is([data-level="0"],[data-level="1"]) body.rainbow-mode *{animation:none!important}
+#boot33{position:fixed;inset:0;display:grid;place-content:center;background:#08151a;color:#79ffca;z-index:9999;text-align:center;letter-spacing:4px;font:700 19px monospace}#boot33:after{content:'';height:3px;background:#60efbd;margin-top:16px;animation:boot33 .65s infinite alternate;transform-origin:left}
+@keyframes boot33{from{transform:scaleX(.12)}}
+@media(max-width:405px){main{padding:10px 8px}#kb{padding:6px}#keys{gap:2px}#keys button{font-size:13px}main .modebar{padding:10px}#modehint{font-size:12px}}
+</style><script>window.GFX=(()=>{
+const el=document.documentElement,by=id=>document.getElementById(id),names=['Ультранизкая','Низкая','Средняя','Высокая','Ультра','Авто'],base={preset:5,fps:60,shadow:2,light:2,density:100,scale:0,anim:!matchMedia('(prefers-reduced-motion:reduce)').matches,bg:true,power:false,meter:false,pad:100};
+let v={...base};try{Object.assign(v,JSON.parse(localStorage.line33settings||'{}'))}catch{}
+let auto=(navigator.deviceMemory<=4||navigator.hardwareConcurrency<=4||innerWidth<700)?1:2,prev=0,last=0,n=0,at=0,bad=0,good=0,rate=0,paused=false,dialog,output;
+const api={v,get level(){return Math.min(v.power?1:4,v.preset===5?auto:v.preset)},get ratio(){return Math.min(v.scale?v.scale/100:2,[.75,1,1.25,1.5,2][api.level])},get count(){return v.bg?[.12,.32,.55,.8,1][api.level]*v.density/100:0},get lights(){return Math.min(v.light,api.level)},get fps(){return rate},get paused(){return paused},rpg:false,
+due(st,t,rpg=false){
+ if(document.hidden||paused||api.rpg!==rpg)return false;
+ let cap=v.power?30:(v.fps||999),dt=1000/cap;
+ if(!st.n||Math.abs(t-st.n)>100)st.n=t;
+ if(t+.9<st.n)return false;
+ st.n+=dt;if(st.n<t)st.n=t+dt;
+ if(t!==last){
+ if(t-last>250){n=0;at=t}last=t;n++;
+ if(t-at>=1000){rate=Math.round(n*1000/(t-at));n=0;at=t;
+ if(v.meter&&output)output.textContent=rate+' FPS';
+ let target=Math.min(cap,60);
+ if(v.preset===5&&!v.power&&!st.idle){bad=rate<target*.86?bad+1:0;good=rate>=target*.98?good+1:0;
+ if(bad>=2&&auto>0){auto--;bad=0;apply()}else if(good>=14&&auto<3){auto++;good=0;apply()}}
+ }}
+ return true},
+show(){dialog.showModal();paused=true;apply()},sync:apply};
+function apply(){
+ const q=api.level;el.dataset.level=q;el.classList.toggle('flat33',!v.anim||v.power);el.classList.toggle('plain33',!v.bg||v.power);el.style.setProperty('--shade33',!v.shadow||!q?'none':v.shadow===1||q===1?'0 2px 0 #0004':'0 5px 14px #02091238');
+ if(output)output.hidden=!v.meter;
+ if(by('qualBtn'))by('qualBtn').textContent='⚙ Графика · '+names[v.preset];
+ if(by('gstat'))by('gstat').textContent=names[q]+' · '+(v.power?30:v.fps||'∞')+' FPS · '+Math.round(api.ratio*100)+'%';
+ try{localStorage.line33settings=JSON.stringify(v)}catch{}
+}
+function init(){
+ dialog=document.createElement('dialog');dialog.id='gfx33';dialog.innerHTML='<header><small>3301 / СИСТЕМА</small><h2>Графика и экран</h2><p id="gstat"></p></header><div id="opts33"></div><footer><button id="reset33">Сброс</button><button id="full33">Во весь экран</button><button id="done33">Готово</button></footer>';
+ output=document.createElement('output');output.id='meter33';document.body.append(dialog,output);
+ function form(){const box=by('opts33');box.replaceChildren();for(let [key,title,a] of [
+ ['preset','Профиль',['Ультранизкая',...names.slice(1)]],['fps','Лимит FPS',[30,60,90,120,0]],['shadow','Тени',['Выкл','Лёгкие','Полные']],['light','Освещение',['Выкл','Мягкое','Полное']],['density','Частицы, %',[0,25,50,75,100]],['scale','Рендер, %',[0,75,100,125,150,200]],['pad','Джойстик, %',[80,90,100,110,115]],['anim','Анимации меню'],['bg','Фоновые эффекты'],['power','Экономия батареи'],['meter','Счётчик FPS']]){
+ const label=document.createElement('label'),input=document.createElement(a?'select':'input');label.textContent=title;
+ if(a){a.forEach((t,i)=>input.add(new Option(t===0&&key==='fps'?'Без лимита':t===0&&key==='scale'?'Авто':t,typeof t==='number'?t:i)));input.value=v[key]}else{input.type='checkbox';input.checked=v[key]}
+ input.onchange=()=>{v[key]=a?+input.value:input.checked;apply()};label.append(input);box.append(label)
+ }}
+ form();dialog.onclose=()=>{paused=false;last=0;window.dispatchEvent(new Event('resize'))};by('done33').onclick=()=>dialog.close();by('reset33').onclick=()=>{Object.assign(v,base);form();apply()};
+ by('full33').hidden=!document.fullscreenEnabled;by('full33').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await el.requestFullscreen()}catch{by('gstat').textContent='Браузер не разрешил полный экран'}};
+ apply();
+}
+document.addEventListener('DOMContentLoaded',init);return api
+})();
+</script><script id="p33-secret-rpg">
+/* P33 SECRET RPG · «ПОДСЛОЙ» — изолированный модуль. Свои: DOM (shadow root), CSS, ввод, звук, сохранения (p33rpg_*). */
+(()=>{'use strict';
+if(window.P33RPG)return;
+const W=360,H=640,SP='p33rpg_',solo=document.documentElement.hasAttribute('data-line33');
+/* ───────── ПИКСЕЛЬНЫЙ ШРИФТ 5×7 ───────── */
+const F={};
+('A ehhvhhh B uhhuhhu C ehggghe D uhhhhhu E vgguggv F vgguggg G ehgnhhf H hhhvhhh I e44444e J 72222ic K hikokih L ggggggv M hrllhhh N hhpljhh O ehhhhhe P uhhuggg Q ehhhlid R uhhukih S fgge11u T v444444 U hhhhhhe V hhhhha4 W hhhllla X hha4ahh Y hhha444 Z v1248gv '+
+'0 ehjlphe 1 4c4444e 2 eh1248v 3 v2421he 4 26aiv22 5 vgu11he 6 68guhhe 7 v124888 8 ehhehhe 9 ehhf12c '+
+'Б vgguhhu Г vgggggg Д 6aaaavh Ё a0vgugv Ж lllelll З eh161he И hhjlphh Й a4hjlph Л 799999h П vhhhhhh У hhhf1he Ф 4ellle4 Ц iiiiiv1 Ч hhhf111 Ш llllllv Щ lllllv1 Ъ o88e99e Ы hhhpllp Ь ggguhhu Э eh171he Ю illtlli Я fhhf59h '+
+'. 00000cc , 0000c48 ! 4444404 ? eh12404 : 0cc0cc0 ; 0cc0c48 - 000e000 — 000v000 ( 2488842 ) 8422248 [ e88888e ] e22222e * 04lel40 + 044v440 = 00v0v00 / 01248g0 _ 000000v > 8421248 < 248g842 " aaa0000 \' 4480000 « 05aka50 » 0ka5ak0 … 000000l % op248j3 # aavavaa № hhpljhv ♥ 0avve40 · 000cc00 → 042v240 ✦ 44eve44')
+.split(' ').reduce((k,v,i,a)=>{if(i%2===0)F[v]=a[i+1];return k},0);
+for(const [c,l] of Object.entries({А:'A',В:'B',Е:'E',К:'K',М:'M',Н:'H',О:'O',Р:'P',С:'C',Т:'T',Х:'X'}))F[c]=F[l];
+const glyphCache={};
+function glyph(ch,col){const key=ch+col;let c=glyphCache[key];if(c)return c;c=document.createElement('canvas');c.width=5;c.height=7;const g=c.getContext('2d'),d=F[ch]||F['?'];g.fillStyle=col;for(let y=0;y<7;y++){const r=parseInt(d[y],32);for(let x=0;x<5;x++)if(r&(16>>x))g.fillRect(x,y,1,1)}return glyphCache[key]=c}
+let cv,cx;
+function text(s,x,y,col='#fff',sc=3,align){s=String(s).toUpperCase();if(align&&align!=='left'){const w=s.length*6*sc-sc;x-=align==='center'?w/2:w}for(let i=0;i<s.length;i++)if(s[i]!==' ')cx.drawImage(glyph(s[i],col),Math.round(x+i*6*sc),Math.round(y),5*sc,7*sc)}
+function wrap(s,n){const out=[];for(const part of String(s).split('\n')){let line='';for(let w of part.split(' ')){while(w.length>n){if(line){out.push(line);line=''}out.push(w.slice(0,n));w=w.slice(n)}if(line&&(line+' '+w).length>n){out.push(line);line=w}else line=line?line+' '+w:w}out.push(line)}return out}
+const rect=(x,y,w,h,c)=>{cx.fillStyle=c;cx.fillRect(x,y,w,h)};
+
+/* ───────── СПРАЙТЫ (оригинальные) ───────── */
+const PAL={k:'#05030a',w:'#f4f4ff',g:'#39ff88',G:'#15803d',p:'#b36bff',P:'#4c1d95',r:'#ff315c',R:'#7f1d2d',y:'#ffd36a',o:'#d97706',b:'#4cc9ff',B:'#1e3a8a',s:'#f2c7a0',d:'#3b3550',D:'#211c33',m:'#8b86a8',c:'#7dfff0'};
+const SPR={
+hero0:'....kkkk....|...kddddk...|..kddddddk..|..kdsssssdk.|..kdskssksk.|..kdssssssk.|...kkssskk..|..kggggggk..|.kgkggggkgk.|.kskggggksk.|..kkggggkk..|...kddddk...|...kdkkdk...|...kk..kk...',
+hero1:'....kkkk....|...kddddk...|..kddddddk..|..kdsssssdk.|..kdskssksk.|..kdssssssk.|...kkssskk..|..kggggggk..|.kgkggggkgk.|.kskggggksk.|..kkggggkk..|...kddddk...|..kdk..kdk..|..kk....kk..',
+echo:'....cccc....|...cwwwwc...|..cwwwwwwc..|..cwkwwkwc..|..cwkwwkwc..|..cwwwwwwc..|..cwwkkwwc..|...cwwwwc...|..ccwwwwcc..|.c.cwwwwc.c.|...cwwwwc...|..cw.ww.wc..|..c..cc..c..',
+five:'....kkkk....|...kmmmmk...|..kmssssmk..|..ksyyssyk..|..kssyyssk..|...kssssk...|...kwwwwk...|..kooooook..|.kokooooko k|.kskooooksk.|..kooooook..|..koo..ook..|..kkk..kkk..',
+proxy:'..y......y..|..ky....yk..|...kkkkkk...|..kyyyyyyk..|..kykyykyk..|..kyyyyyyk..|..kykkkkyk..|...kyyyyk...|..kBBBBBBk..|.kBByBByBBk.|.kBBBBBBBBk.|..kBBBBBBk..|..kkk..kkk..',
+witness:'...pppppp...|..pPPPPPPp..|.pPPwwwwPPp.|.pPwwggwwPp.|.pPwgkkgwPp.|.pPwwggwwPp.|.pPPwwwwPPp.|..pPPPPPPp..|..pPPPPPPp..|.pPPPPPPPPp.|.pPpPPPPpPp.|.p..p..p..p.',
+glitch:'..rr....bb..|.rppr..bppb.|..pppppppp..|..pwkppwkp..|..pkkppkkp..|bbpppppppprr|..ppkkkkpp..|..pppppppp..|...pp..pp...|..rr....bb..',
+moth:'c..........c|cc...kk...cc|cbc.kyyk.cbc|cbbckrrkcbbc|cbbbkyykbbbc|.cbbkyykbbc.|..cckyykcc..|..cbkyykbc..|.cbc.kk.cbc.|.cc......cc.',
+slime:'............|....gggg....|..ggwggggg..|.gwgggggggg.|.ggkkggkkgg.|gggkkggkkggg|gggggggggggg|ggggkkkkgggg|GgggggggggGg|.GGGGGGGGGG.',
+worm:'....yyyy....|...ywkwky...|...yyyyyy...|...yykkyy...|....yyyy....|...oyyyy....|..oyyoo.....|..yyyo......|..oyyyyo....|...oyyyyyyo.|.....ooooooy',
+seal:'..kkkkkkkk..|.kRrrrrrrRk.|.krrrrrrrrk.|.krywrrwyrk.|.krrrrrrrrk.|.krrkkkkrrk.|.kRrrrrrrRk.|..kRRyyRRk..|...kkyykk...|..kk.kk.kk..',
+keeper:'g....gg....g|gg..kggk..gg|Gwg.gggg.gwG|GwwggkkggwwG|Gwwgkrrkgwwg|GwwGggggGwwG|.GwwGyyGwwG.|.GwwgyygwwG.|..GGkyykGG..|...GgyygG...|....gyyg....|...k.gg.k...',
+omega:'....rrrr....|..rrRRRRrr..|.rRRwwwwRRr.|rRwwrrrrwwRr|rRwrrkkrrwRr|rRwwrrrrwwRr|.rRRwwwwRRr.|..rrRRRRrr..|....rrrr....',
+nul:'...PPPPPP...|..PkkkkkkP..|.PkwwkkwwkP.|.PkwwkkwwkP.|.PkkkkkkkkP.|.PkkpkkpkkP.|..PkkppkkP..|.pPkkkkkkPp.|pPkkkkkkkkPp|P.PkkkkkkP.P|...PkkkkP...|..P.P..P.P..',
+save:'.....y.....|....yyy....|..y.yyy.y..|...yywyy...|.yyywwwyyy.|...yywyy...|..y.yyy.y..|....yyy....|.....y.....',
+chest:'..oooooooo..|.oyyyyyyyyo.|.oooooooooo.|.oyyykkyyyo.|.oyyyyyyyyo.|.oooooooooo.',
+sign:'oooooooooo|oyyyyyyyyo|oykkykkkyo|oyyyyyyyyo|oooooooooo|....oo....|....oo....',
+term:'.kkkkkkkk.|.kggggggk.|.kgkkgkgk.|.kggggggk.|.kkkkkkkk.|...kmmk...|..kmmmmk..',
+frag:'....c....|...cwc...|..cwwwc..|...cwc...|....c....',
+heart:'.rr...rr.|rrrr.rrrr|rrrrrrrrr|rrrrrrrrr|.rrrrrrr.|..rrrrr..|...rrr...|....r....'
+};
+const sprCache={};
+function sprite(name){let c=sprCache[name];if(c)return c;const rows=SPR[name].split('|'),w=Math.max(...rows.map(r=>r.length));c=document.createElement('canvas');c.width=w;c.height=rows.length;const g=c.getContext('2d');rows.forEach((r,y)=>[...r].forEach((ch,x)=>{if(PAL[ch]){g.fillStyle=PAL[ch];g.fillRect(x,y,1,1)}}));return sprCache[name]=c}
+function draw(name,x,y,s=1,flip){const c=sprite(name);if(flip){cx.save();cx.translate(x+c.width*s,y);cx.scale(-1,1);cx.drawImage(c,0,0,c.width*s,c.height*s);cx.restore()}else cx.drawImage(c,x,y,c.width*s,c.height*s)}
+
+/* ───────── ЗВУК: собственный AudioContext и секвенсор ───────── */
+let ac=null,out=null,mtimer=0,track='',mstep=0,mnext=0,sound=true;
+const _=null;
+const SONG={
+title:{bpm:70,wave:'triangle',bass:[0,-4,-7,-5],lead:[12,_,19,_,24,_,23,_,19,_,_,_,15,_,14,_]},
+buffer:{bpm:84,wave:'triangle',bass:[0,0,-5,-4],lead:[12,_,_,15,_,_,19,_,17,_,_,15,_,_,10,_]},
+garden:{bpm:108,wave:'square',bass:[3,-2,0,-4],lead:[15,_,19,22,_,19,27,_,26,_,22,_,19,22,_,_]},
+archive:{bpm:92,wave:'triangle',bass:[-2,-6,-4,-9],lead:[14,17,_,21,_,_,17,_,15,_,19,_,14,_,10,_]},
+tower:{bpm:76,wave:'sine',bass:[-7,-7,-6,-6],lead:[24,_,_,_,23,_,_,_,19,_,_,_,18,_,_,_]},
+shop:{bpm:120,wave:'square',bass:[0,5,7,5],lead:[24,_,28,_,31,28,_,24,26,_,29,_,33,29,_,_]},
+battle:{bpm:148,wave:'square',drum:1,bass:[0,-2,-4,-5],lead:[12,12,19,_,15,_,12,19,22,_,19,15,_,17,19,_]},
+keeper:{bpm:164,wave:'square',drum:1,bass:[0,0,-4,-2,3,3,-5,-5],lead:[24,_,19,24,27,_,24,19,31,_,29,27,24,27,29,_]},
+keeperSad:{bpm:96,wave:'triangle',drum:1,bass:[0,-4,3,-2],lead:[24,_,_,27,_,_,31,_,29,_,27,_,24,_,_,_]},
+nul:{bpm:176,wave:'sawtooth',drum:1,bass:[0,1,-5,-6],lead:[0,12,_,13,24,_,12,_,18,_,19,7,_,25,_,6]},
+dust:{bpm:52,wave:'sawtooth',bass:[-12,-11,-12,-13],lead:[0,_,_,_,_,_,_,_,1,_,_,_,_,_,_,_]},
+calm:{bpm:66,wave:'sine',bass:[0,5,-4,3],lead:[24,_,28,_,31,_,35,_,33,_,31,_,28,_,26,_]}
+};
+const hz=n=>110*Math.pow(2,n/12);
+function audioInit(){if(ac){if(ac.state==='suspended')ac.resume();return}try{ac=new (window.AudioContext||window.webkitAudioContext)();out=ac.createGain();out.gain.value=sound?.5:0;out.connect(ac.destination)}catch(e){ac=null}}
+function tone(f,d,w,v,at,slide){if(!ac||!sound)return;const t=at||ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.type=w||'square';o.frequency.setValueAtTime(f,t);if(slide)o.frequency.exponentialRampToValueAtTime(slide,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0005,t+d);o.connect(g);g.connect(out);o.start(t);o.stop(t+d+.02)}
+function pump(){if(!ac||!sound||!SONG[track])return;const s=SONG[track],d=60/s.bpm/4;if(mnext<ac.currentTime)mnext=ac.currentTime+.05;while(mnext<ac.currentTime+.2){const i=mstep%16,bar=(mstep/16|0)%s.bass.length,r=s.bass[bar],n=s.lead[i];
+ if(n!==_&&n!==undefined)tone(hz(n+r+((mstep/64|0)%2&&i>11?12:0)),d*1.7,s.wave,s.wave==='sawtooth'?.045:s.wave==='square'?.05:.13,mnext);
+ if(i%4===0)tone(hz(r-(i===8?5:0)),d*3,'triangle',.16,mnext);if(i%2===1)tone(hz(r+[12,15,19,15][(i>>1)%4]),d,'square',.016,mnext);
+ if(s.drum){if(i%8===0)tone(120,.12,'sine',.28,mnext,40);if(i%8===4)tone(200,.07,'sawtooth',.09,mnext,80);if(i%2===0)tone(6000,.02,'square',.012,mnext)}mstep++;mnext+=d}}
+function music(name){if(name===track)return;track=name;mstep=0;mnext=0}
+const SFX={type:p=>tone(p||320,.03,'square',.035),move:()=>tone(620,.04,'square',.05),ok:()=>{tone(660,.06,'square',.07);tone(990,.09,'square',.05,ac&&ac.currentTime+.05)},hurt:()=>tone(190,.22,'sawtooth',.2,0,55),slash:()=>tone(1300,.2,'sawtooth',.12,0,120),save:()=>[523,659,784,1046].forEach((f,i)=>tone(f,.2,'triangle',.14,ac&&ac.currentTime+i*.07)),dust:()=>tone(500,.6,'sawtooth',.1,0,40),spare:()=>[784,988,1175].forEach((f,i)=>tone(f,.18,'triangle',.13,ac&&ac.currentTime+i*.06)),enc:()=>[880,440,880].forEach((f,i)=>tone(f,.07,'square',.1,ac&&ac.currentTime+i*.08))};
+
+/* ───────── СОСТОЯНИЕ И СОХРАНЕНИЯ ───────── */
+const read=k=>{try{return JSON.parse(localStorage.getItem(SP+k))}catch(e){return null}};
+const write=(k,v)=>{try{localStorage.setItem(SP+k,JSON.stringify(v));return true}catch(e){return false}};
+const drop=k=>{try{localStorage.removeItem(SP+k)}catch(e){}};
+let meta={plays:0,endings:{},deaths:0,sound:true,speed:1};
+const ITEMS={
+ packet:{n:'ПАКЕТ ДАННЫХ',heal:14,price:12,d:'+14 HP.'},
+ cache:{n:'ГОРЯЧИЙ КЭШ',heal:28,price:28,d:'+28 HP. Ещё тёплый.'},
+ tea:{n:'ЯНТАРНЫЙ ЧАЙ',heal:99,price:55,d:'Полное восстановление.'},
+ stylus:{n:'СТИЛУС',atk:0,d:'Им когда-то вводили ответы.'},
+ probe:{n:'ОТЛАДОЧНЫЙ ЩУП',atk:4,price:60,d:'Атака +4.'},
+ headset:{n:'СТАРАЯ ГАРНИТУРА',def:0,d:'Внутри тихо шипит.'},
+ cloak:{n:'ПЛАЩ-ФАЙРВОЛ',def:3,price:70,d:'Защита +3.'},
+ eye:{n:'ОКО СВИДЕТЕЛЯ',def:5,d:'Защита +5. Оно моргает.'}
+};
+const WHO={echo:['ЭХО','echo',420],five:['№5','five',230],proxy:['ПРОКСИ','proxy',520],nul:['NULL','nul',110],keeper:['ЦИКАДА','keeper',300],witness:['СВИДЕТЕЛЬ','witness',380],omega:['OMEGA','omega',150]};
+const FOES={
+ glitch:{n:'ГЛЮК-КРОХА',spr:'glitch',hp:26,atk:4,xp:9,bits:12,need:2,check:'Застрявшая строка. Боится, что её сочтут ошибкой.',idle:['Крошка дёргается и двоится.','Пахнет перегретым пикселем.'],acts:{'ПОГЛАДИТЬ':[1,'Ты гладишь по краю спрайта. Глюк перестаёт дрожать.'],'НАЗВАТЬ БАГОМ':[-1,'Глюк обиженно распадается на три кадра и собирается обратно.'],'ПРИЗНАТЬ КОДОМ':[2,'«Ты не ошибка». Глюк замирает, не веря.']},pat:['rain','aimed']},
+ moth:{n:'БИТ-МОТЫЛЬ',spr:'moth',hp:34,atk:5,xp:13,bits:17,need:3,check:'Личинка цикады. Летит на свет экрана.',idle:['Крылья шуршат двоичным кодом.','Мотыль смотрит на твою яркость.'],acts:{'УБАВИТЬ СВЕТ':[2,'Ты прикрываешь экран. Мотыль садится рядом.'],'ПОЖУЖЖАТЬ':[1,'Ты жужжишь. Фальшиво, но искренне.'],'МАХНУТЬ':[-1,'Мотыль принимает это за танец войны.']},pat:['wave','aimed']},
+ slime:{n:'КЭШ-СЛИЗЕНЬ',spr:'slime',hp:40,atk:5,xp:15,bits:21,need:3,check:'Хранит всё, что ты открывал. Всё.',idle:['Слизень пульсирует старыми картинками.','Он что-то переваривает. Кажется, пароль.'],acts:{'ПОДОЖДАТЬ':[1,'Ты ничего не делаешь. Слизень это ценит.'],'ОЧИСТИТЬ':[-1,'Слизень в ужасе прижимает свои файлы.'],'СПРОСИТЬ':[2,'Ты спрашиваешь, что он хранит. Он с гордостью показывает.']},pat:['bounce','rain']},
+ worm:{n:'БУКВОЕД',spr:'worm',hp:46,atk:6,xp:20,bits:26,need:3,check:'Съел 3301 страницу. Ни одну не дочитал.',idle:['Буквоед жуёт запятую.','Он принюхивается к твоим вопросам.'],acts:{'ПРОЧИТАТЬ ВСЛУХ':[2,'Ты читаешь абзац целиком. Буквоед впервые узнаёт конец.'],'ДАТЬ ЗАГАДКУ':[1,'Он задумался и забыл кусаться.'],'ЗАХЛОПНУТЬ':[-1,'Хлоп! Буквоед оскорблён.']},pat:['walls','wave']},
+ seal:{n:'СУРГУЧНЫЙ СТРАЖ',spr:'seal',hp:70,atk:7,xp:34,bits:45,need:4,check:'Охраняет печать. Что в письме — не знает.',idle:['Страж стоит насмерть.','Сургуч тихо потрескивает.'],acts:{'ПОКЛОНИТЬСЯ':[1,'Страж кивает. Этикет соблюдён.'],'ПРЕДЪЯВИТЬ 3301':[3,'Цифры узнаны. Страж опускает щит.'],'СОРВАТЬ ПЕЧАТЬ':[-2,'Это была худшая идея за сегодня.']},pat:['walls','ring']},
+ keeper:{n:'ЦИКАДА-ХРАНИТЕЛЬ',spr:'keeper',hp:240,atk:8,xp:120,bits:150,need:6,boss:true,check:'17 циклов ждала того, кто придёт не только за Ключом.',idle:['Башня вибрирует от стрекота.','Крылья закрывают небо.','Цикада поёт на частоте 3.301.'],acts:{},pat:['wave','walls','ring','lasers','aimed']},
+ nul:{n:'NULL · ОТРАЖЕНИЕ',spr:'nul',hp:420,atk:9,xp:200,bits:0,need:99,boss:true,check:'АТК ? ЗАЩ ? Здесь ничего не записано.',idle:['Ты слышишь отсутствие звука.','Твой счётчик записей растёт.','NULL не моргает. Нечем.'],acts:{'ПОГОВОРИТЬ':[0,'nul|нет. ты сам выбрал этот язык.']},pat:['lasers','ring','walls','bounce','void']}
+};
+/* Последний рейс · самостоятельная вертикальная кампания */
+const ink='#090d21',white='#fff6dc',gold='#ffce76',mint='#67f8cf',pink='#ff7196',dim='#acb9d9',line='#394164',lav='#c4a5ff';
+let mode='title',raf=0,prev=0,isOpen=false,host,root,clock=0,toast='',ttl=0,S,D,B,Q,menus=[],hits=[],held={},walking=false,joy=null,drag=null,autoPath=[],page=0;
+const clamp=(n,l,h)=>Math.min(h,Math.max(l,n)),mid=(s,y,c=white,z=2)=>text(s,180,y,c,z,'center');
+const rand=seed=>()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
+const seed=s=>[...s].reduce((a,b)=>a*31+b.charCodeAt(0)|0,13);
+function grad(x,y,w,h,a,b){let g=cx.createLinearGradient(0,y,0,y+h);g.addColorStop(0,a);g.addColorStop(1,b);rect(x,y,w,h,g)}
+function glow(x,y,r,c,a=.45){if(!GFX.lights||(GFX.lights===1&&r<12))return;cx.save();cx.globalAlpha*=a;cx.globalCompositeOperation='lighter';const g=cx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,c);g.addColorStop(1,c+'00');rect(x-r,y-r,r*2,r*2,g);cx.restore()}
+function disk(x,y,r,c,k=1){for(let i=-Math.floor(r*k);i<=r*k;i++){let w=Math.round(Math.sqrt(Math.max(0,r*r-i*i/k/k)));rect(Math.round(x)-w,Math.round(y)+i,2*w+1,1,c)}}
+function wire(x,y,u,v,h,c,w=1){let d=Math.ceil(Math.hypot(u-x,v-y)+Math.abs(h)*3);for(let i=0;i<=d;i++){const t=i/d;rect(Math.round(x+(u-x)*t),Math.round(y+(v-y)*t+4*t*(1-t)*h),w,w,c)}}
+function star(x,y,c,r=2){rect(x-r,y,2*r+1,1,c);rect(x,y-r,1,2*r+1,c);rect(x,y,1,1,white)}
+function cache(w,h,fn){const canvas=document.createElement('canvas'),ctx=cx;canvas.width=w;canvas.height=h;cx=canvas.getContext('2d');cx.imageSmoothingEnabled=false;fn();cx=ctx;return canvas}
+function frameBox(x,y,w,h,c=line,b=ink){for(let a=0;a<=1;a++){let n=a?b:c;rect(x+4,y+a,w-8,h-a*2,n);rect(x+a,y+4,w-2*a,h-8,n);rect(x+2+a,y+2+a,w-4-a*2,h-4-2*a,n)}}
+function font(t,x,y,c=white,size=14,align='left',weight=600){cx.font=weight+' '+size+'px Arial,sans-serif';cx.textBaseline='middle';cx.textAlign=align;cx.fillStyle=c;cx.fillText(t,x,y)}
+function flow(s,w,z){cx.font='600 '+z+'px Arial,sans-serif';let lines=[],l='';for(let b of s.split(' ')){if(l&&cx.measureText(l+' '+b).width>w){lines.push(l);l=''}l+=(l?' ':'')+b}lines.push(l);return lines}
+function label(t,x,y,c=white,z=2,align='center',width=340){if(t.length*6*z-z>width)font(t,x,y+z*3.5,c,Math.min(16,width/(t.length*.67)),align);else text(t,x,y,c,z,align)}
+function flash(t){toast=t;ttl=2}
+const area=(x,y,w,h,fn)=>hits.push({x,y,w,h,fn});
+function heart(x,y,z=2){draw('heart',x-4.5*z,y-4*z,z)}
+function arrow(x,y,d,c,z=2){cx.save();cx.translate(x,y);cx.rotate('nesw'.indexOf(d)*Math.PI/2);for(let i=0;i<4;i++){rect((-i-.5)*z,(i-2.5)*z,z,z,c);rect((i-.5)*z,(i-2.5)*z,z,z,c)}cx.restore()}
+function diamond(x,y,r,c){for(let i=1-r;i<r;i++)rect(x-(r-1-Math.abs(i)),y+i,2*(r-Math.abs(i))-1,1,c)}
+function note(t,x,y,c=dim){font(t,x,y,c,12,'center')}
+Object.assign(PAL,{a:'#575593',A:'#343064',v:'#28234d',h:'#90ecff',H:'#377dc4',i:'#dafaff',t:'#24afac',T:'#125071',u:'#a2457e',U:'#5e2c62',l:'#ff9dad',L:'#ea486e',j:'#bd714c',J:'#693054',f:'#ffe5ba',F:'#ffa44f',n:'#4465ac',N:'#1e2144'});
+Object.assign(SPR,{
+ kid:'.....kkkkkk.....|...kkHhhhhHkk...|..kHHHbbbbHHHk..|.kHnnHHHHHnnnHk.|.knnAffAfAAAAAk.|.knAfjjfffjffAk.|.kAAvkfsffkfsvk.|..kAvkffffkfsk..|...kvsffsfssk...|..kLLlLLLLLLLk..|.kUULLLrrrLJUk..|.kHhkrrrrrkHhk..|.kHHnHhnnHHnHk..|.kfknnHbHnnkfk..|..kknnHnHnnkk...|...kAAAAAAAk....|...kvvvkvvvk....|..kiHHkkkHHik...|..kkkk..kkkkk...',
+ back:'.....kkkkkk.....|...kkHhhhhHkk...|..kHHHbbbbHHHk..|.kHnnHHHHHnnnHk.|.knnnnnnnnnnnnk.|.knnnnnnnnnnnAk.|.kAnnnnnnnnnAAk.|..kAAAAAAAAAAk..|...kvvAAAAvvk...|..kLLlLLLLLLLk..|.kUULLLrrrLJUk..|.kHhkkkkkkkHhk..|.kHnkFFFFFknHk..|.kfnkjjyjjknfk..|..knkkkkkkknk...|...kAAAAAAAk....|...kvvvkvvvk....|..kiHHkkkHHik...|..kkkk..kkkkk...',
+ echo:'......cc........|.....ciicc......|...ccwiiiicc..c.|..ciwwwwiiiicc..|.ciwwwwwwwiiic..|.ciTTTTTTTTiic..|.ciTkcckkckTic..|.ciTkckkkckTic..|..ciTTTTTTTic...|...ciwwwwwic....|..ctccyyccctc...|.cicicttcicicc..|cicciwiicic.cc..|.c.ciwiiicc..c..|..ciic.cic......|.cc.c...cc......',
+ mara:'....yy....yy....|...yffy..yffy...|..yFFFFyyFFFFy..|.yjjFFFFFjjFFFy.|.yjjffffffffjjy.|..jfTffssffTfj..|..jfTfffsffTfj..|...jfffjjfffj...|...UjffffffjU...|..UllLLyyLLllU..|.UllLLLUULLLllU.|.UluLlLyyLlLulU.|.UuLLLLUULLLLuU.|..UuLLLyyLLLuU..|...UuuuuuuuuU...|...vvv....vvv...',
+ bell:'.......y.......|......yyy......|...TTyyyyyTT...|..TthhccccctT..|..ThhittttttT..|..TthTTTTTTtT..|..TtTkykkykTT..|..TtTkykkykTT..|..TttTTTTTttT..|.TtttthhhhtttT.|TtyyyyyyyyyyytT|TTTTTTTTTTTTTTT|.....yfffy.....|...tc.yy..ct...|..tt.......tt..',
+ ray:'..c..............c..|.chc............chc.|.chhc...cccc...chhc.|cthhhc.chhhhc.chhhtc|cttbhhcbbhhbbchhbttc|.ctbHbbHyHHyHbbHbtc.|..ctHnHkkkkkkHnHtc..|...cHnHkckkckHnHc...|....ctbbHHHHbbtc....|.....cttttttttc.....|......ccchhccc......|........chhc........|........chc.........|.........chc........|..........c.........',
+ tram:'....yy..yy....|....JyyyyJ....|..JJJJJJJJJJ..|.JLrrLyyLrrLJ.|.JyyyyyyyyyyJ.|.JvccvJJvccvJ.|.JvccvJJvccvJ.|.JvvvvvvvvvvJ.|.JLLrrrrrrLLJ.|.JyyJJJJJJyyJ.|.JffJyyyyJffJ.|.JJJJJJJJJJJJ.|..AAA....AAA..|..kkk....kkk..',
+ owl:'.ff..........ff.|.fff........fff.|..fjffffffffff..|.fjUUjffffjUUjf.|.fjUyyUffUyyUjf.|.ffUykyffykyUff.|..ffUUfjjfUUff..|...ffffyfffff...|..AaaaffffaaAA..|.AaaAaaffaaAaaA.|.AaAaaayyAaaAaA.|.AAAaaaAAaaaAAA.|.AA.aaffffaa.AA.|.A..AAAAAAA...A.|...yyy....yyy...',
+ fox:'.l...........l.|.lL.........Ll.|.lFL..lll..LFl.|.lFFLLLLLLLFFl.|.lLLLLffLLLrLl.|.lffkLffLkfffl.|..ffkffffkfff..|...ffjkkjfff...|....ffffff....l|...tctyyctt..fl|..tcttTTttct.ff|..ttctyyctttffL|..TtttTTtttTLLl|...TttttttTLLl.|...vvv..vvv....',
+ lune:'.......f.......|......fif......|.....fiiif.....|..fffiihhiifff..|.faaafffffaaaf.|..avihvvvhi va..|...viyv v yiv...|...vvihhhivv...|..faavvvvvaaf..|.fapaaaaaaapaf.|fapaavyyv aapaf|.faaviiiiivaaf.|..avpppppppva..|.aapppvvvpppaa.|.afvvv...vvvfa.',
+ mask:'....ll....ll....|...luu....uul...|..luffllllfful..|.luffffiiaaaaal.|.ufvvffiiaavvau.|.ufvyvfiia vyvau.|.uffvvfiiaavvau.|..uffff iiaaaau..|...uffviiavaa...|....uufii auu....|...uuuuYYuuuu...|..uLuuupppuuLu..|.uLuuupppppuuLu.|uLuuupp..ppuuuLu',
+ cat:'.y.......y.|.yy.....yy.|.yFyyyyyFy.|.ykyyykyyy.|.ykyfykyyy.|.yffkfffFy.|..yffffyy..|.JLLLyLLLJ.|.yFFyyFFy.y|.yFFyyFFyFy|.jjj..jjjj.',
+ post:'.....yy.....|....yffy....|...yyoooy...|..yooojooy..|.yffffffffy.|.yTccTTccTy.|.yTccTTccTy.|.yTTTTTTTTy.|.yoooooooo y.|.yfffjjfffy.|.yoooooooo y.|..jj....jj..',
+ ear:'.p....p....p.|.pp..ppp..pp.|.pppppipp ppp.|.paapiiipaap.|.papihhhipap.|.paihkkkhiap.|.papihhhipap.|..pap iiipap..|...pppipp p...|.app..p..ppa.|ap....p....pa',
+ letter:'..yyyyyyyyyy..|.yffffffffffy.|.yjffffffffjy.|.yfjffffffjfy.|.yffjjLLjjffy.|.yfjffLLffjfy.|.yjffffffffjy.|.yyyyyyyyyyyy.',
+ lamp:'.....y.....|....yfy....|...yfffy...|..yfffffy..|.yfffffffy.|..yfffffy..|...yfffy...|....yfy....|.....y.....|..jyyyyyj..|.joooooooj.|.jjjjjjjjj.',
+ box:'..hhhhhhhhhh..|.hTTTTTTTTTTh.|.hTccTTTTccTh.|.hTccTTTTccTh.|.hTTTTTTTTTTh.|.hThhhyyhhhTh.|.hnnnnnnnnnnh.|.hnhhhhhhh hnh.|.hhhhhhhhhhhh.',
+ boat:'....c....|...cic...|..ciicc..|.ciii icc.|ciiiiiiic|....c....|.yffffffy.|..yyyyyy..'
+});
+function hero(x,y,dir='s',moving=false,z=1){
+ const t=clock*(moving?15:4),dy=moving?Math.round(Math.sin(t)):0,u=dir==='w'?1:-1;
+ cx.save();cx.translate(Math.round(x),Math.round(y));cx.scale(z,z);
+ for(let i=0;i<16;i++){let f=Math.round(1.6*Math.sin(i*.35-t*.7)+i*.12);rect(i*u-1,-10+dy+f,2,3,'#cd305b');rect(i*u-1,-10+dy+f,2,1,'#ff7386')}
+ const pic=sprite(dir==='n'?'back':'kid');
+ cx.drawImage(pic,0,0,16,16,-8,-19+dy,16,16);
+ for(let i=0;i<2;i++){const step=moving?Math.round(Math.sin(t)*(i?1:-1)):0;cx.drawImage(pic,2+6*i,16,5,3,-6+6*i+step,-3+step,5,3)}
+ cx.restore()
+}
+
+/* Панорамные задники, свет и тайлы. Слои рисуются в сетке 240 px. */
+const zones=[
+ ['Буфер','buffer','#100e31','#483879','#d777ac','#2c2958','#433973','#674679','#95fcdf'],
+ ['Серверный сад','garden','#071b32','#14535c','#6cb895','#153842','#275256','#47726a','#8dffad'],
+ ['Архив шёпотов','archive','#241531','#7f3658','#f49359','#412341','#633653','#9b5053','#ffcf78'],
+ ['Башня Цикады','tower','#120e37','#4e4384','#598bca','#25244b','#423872','#555496','#94edff'],
+ ['Затопленный порт','tower','#081337','#234f92','#3cc1cc','#102e50','#244675','#386492','#5af8f2'],
+ ['Линия 03','archive','#170d2d','#632459','#fc6852','#32203b','#50304d','#864155','#ffae65'],
+ ['Зимняя почта','calm','#151742','#414486','#f89cb1','#30376b','#475591','#727fba','#a6f7ff'],
+ ['Обсерватория','tower','#130c35','#512482','#af67cc','#26184a','#44266e','#6e3f91','#ff9ee7'],
+ ['Конечная','buffer','#111331','#30346b','#ffb67b','#2a2447','#423359','#775375','#ffe49c']
+];
+function sky(p,h,R,big=false){
+ const [, ,deep,sky,edge]=p;
+ grad(0,0,240,h,deep,sky);grad(0,h*.56,240,h*.47,sky+'00',edge);
+ for(let i=0;i<h*1.8;i++){const x=R()*240|0,y=R()*h|0;rect(x,y,1,1,R()<.6?'#ffcfee77':'#ffeece');if(i%31===0)star(x,y,mint,1)}
+ let mx=big?120:165+(R()*30|0),my=big?138:28,r=big?35:14;
+ glow(mx,my,2.9*r,p[8],.32);disk(mx,my,r+2,edge);disk(mx,my,r+1,deep);disk(mx,my,r,'#ffdfae');
+ for(let i=0;i<r*2;i++){let y=Math.floor((R()-.5)*1.8*r),w=Math.sqrt(r*r-y*y);rect(mx-Math.round(w),my+y,Math.floor(w*R()*1.65),1,'#fd9a9055')}
+ if(big){
+  for(const d of [44,47,57]){for(let i=0;i<270;i++){let a=i/43;if(d!==47&&i%5<2)continue;rect(120+Math.round(d*Math.cos(a)),my+Math.round(d*Math.sin(a)),1,1,d===57?'#e3c6ff55':'#ffdda693')}}
+  for(let i=0;i<8;i++)diamond(Math.round(120+47*Math.cos(i*.785)),Math.round(my+47*Math.sin(i*.785)),3,gold)
+ }
+ for(let i=0;i<(big?28:9);i++){
+  let x=R()*280-20|0,y=h*(.47+R()*.52)|0;
+  for(let j=0;j<6;j++){let w=3+R()*(big?36:18)|0;rect(x-w,y-j,w*2,1,j===5?edge+'65':sky+'9a');x+=R()*10-5|0}
+ }
+ for(let j=0;j<2;j++){
+  let a=R()*200;for(let x=0;x<240;x++){let y=h-~~((Math.sin(x*.055+a)+1)*h*.056+Math.abs(Math.sin(a+x*.109))*h*.033+R()*2+h*(1-j)*.045);rect(x,y,1,h-y,j?deep+'a4':sky+'c0')}
+ }
+}
+function city(base,R,c,win,scale=1){
+ for(let i=0;i<32;i++){
+ let x=~~(R()*251)-8,w=~~(R()*12)+4,y=base-~~((5+R()*31)*scale);
+ if(scale>1&&Math.abs(x-120)<40)y+=22;
+ rect(x,y,w,base-y,c);rect(x+1,y-2,w-2,2,c);rect(x+2,y,w-3,1,'#9881ff4a');
+ if(i%3===0){rect(x+3,y-10,1,10,c);rect(x+3,y-11,1,1,pink)}
+ for(let m=x+2;m<x+w-1;m+=3)for(let l=y+3;l<base;l+=4)if(R()<.35)rect(m,l,1,R()>.5?2:1,R()<.5?win:win+'66')
+ }}
+function lantern(x,y,c=gold){
+ rect(x-3,y-4,7,9,'#1d142d');rect(x-4,y-4,9,1,'#a26a69');rect(x-2,y-3,5,6,c);rect(x-1,y-2,2,4,'#fff7ce');rect(x,y+5,1,2,c);glow(x,y,18,c,.42)
+}
+function pine(x,y,h,a,b,snow=false){
+ rect(x-1,y-h,3,h,a);
+ for(let j=0;j<5;j++){
+ const t=y-h+(j*h*.14|0),w=Math.round(h*(.065+j*.038));
+ for(let i=0;i<=w;i++){let k=i*(j<2?2:1.26)|0;rect(x-i,t+k,i*2+1,2,a);if(i<w)rect(x-i,t+k,i+1,2,b);if(snow)rect(x-i,t+k,Math.min(3,i+1),2,'#bdceff')}
+ }}
+function tree(x,y,p,R,big=1){
+ cx.save();cx.translate(x,y);cx.scale(big,big);let a=p[2],b=p[3],c=p[7],leaf=p[8];
+ rect(-2,-32,5,32,a);rect(-1,-26,1,25,b);wire(0,-4,-8,-24,6,a,2);wire(0,-12,9,-25,4,a,2);
+ for(let i=0;i<14;i++){let u=R()*24-12|0,v=-20-(R()*13|0),r=R()*6+3|0;
+ disk(u,v,r,a,.84);disk(u,v-2,r-1,b,.8);disk(u,v-4,r-2,c,.7);rect(u-1,v-r,3,1,leaf+'aa');
+ for(let j=0;j<7;j++)rect(u+(R()*r*2-r|0),v-(R()*r|0),2,1,R()>.4?b:leaf+'80');
+ if(i%4===0){rect(u,v,1,10,b);rect(u,v+10,1,2,leaf)}}
+ cx.restore()
+}
+function eye(x,y,r,t){
+ cx.save();cx.translate(x,y);const blink=Math.min(1,.08+Math.abs(Math.sin(t*.48))*14);
+ for(let j=-r;j<=r;j++){let a=~~(blink*r*.37*(1-Math.pow(Math.abs(j/r),1.5)));
+ rect(j,-a-2,1,a*2+5,'#301a42');rect(j,-a-1,1,a*2+3,mint);rect(j,-a,1,a*2+1,'#131934')}
+ const s=Math.round(r*.33*blink);disk(0,0,s,'#1ab4a0');disk(0,0,~~(s*.83),mint);disk(Math.round(2*Math.sin(t)),0,~~(s*.69),ink,.98);star(~~(-s*.3),-~~(s*.4),white,s>6?2:1);
+ glow(0,0,r,mint,.17);cx.restore()
+}
+let cover;
+function poster(){
+ const p=zones[0],R=rand(33123);sky(p,204,R,true);
+ city(213,R,'#4d366b',gold,1.43);city(226,R,'#2c2354',mint,1.4);
+ grad(0,225,240,140,'#805184','#110f30');
+ for(let i=0;i<420;i++){let y=R()*81|0;rect(R()*240|0,226+y,R()*13|0,1,R()<.5?'#dc99ae59':'#221e4a7a');if(i%5===0)rect(97+R()*41|0,y+226,2+R()*16|0,1,'#ffe48eaa')}
+ for(let f=0;f<2;f++){cx.save();if(f){cx.translate(240,0);cx.scale(-1,1)}
+ const c='#171637';for(let x of [3,26,46]){
+  const y=x===46?128+(f?13:0):x===26?157:85;
+  rect(x-6,y,14,229-y,c);rect(x-3,y-10,8,11,c);rect(x,y-31,1,28,c);rect(x,y-32,1,2,pink);rect(x+6,y,2,190-y,'#935081');
+  for(let i=y+3;i<225;i+=6){rect(x-8,i,18,1,'#2f2450');rect(x+4,i+2,2,2,i%4?gold:pink);if(R()<.5)rect(x-3,i+1,1,3,mint)}
+  if(x===46){rect(x-8,y+14,16,16,c);disk(x,y+22,6,'#be6a7d');disk(x,y+22,5,c);rect(x,y+18,1,4,gold);rect(x,y+22,3,1,gold)}
+ }
+ wire(-5,93,46,124,16,c);wire(4,105,75,201,20,c);wire(4,85,75,201,11,c);
+ for(let x=0;x<66;x+=6)pine(x,253,Math.round(26+R()*54),ink,'#2a1c49');
+ for(let i=0;i<14;i++)tree(~~(R()*40),300-~~(R()*68),p,R,1.4);
+ for(let i=0;i<8;i++)tree(R()*14|0,20+R()*90|0,p,R,1.4);
+ cx.restore()}
+ for(let i=0;i<=240;i+=10){rect(i,224,2,16,ink);rect(i,224,2,1,pink)}
+ rect(0,225,240,2,ink);rect(0,231,240,1,ink);rect(0,239,240,14,ink);rect(0,240,240,2,'#b26c88');rect(0,239,240,1,gold);
+ for(let x=0;x<240;x+=10){rect(x,243,9,3,'#52305a');rect(x+4,247,9,3,'#30244b')}
+ for(let x of [73,167]){rect(x-1,194,3,45,ink);rect(x-5,199,11,2,ink);rect(x-3,235,7,4,ink);wire(x,195,x<100?0:240,166,19,ink);lantern(x,204)}
+ for(let x of [29,192]){rect(x,253,21,36,ink);for(let i=0;i<11;i++){rect(x-i*2,253,3,12-i,ink);rect(x+20+i*2,253,3,12-i,ink)}}
+ grad(0,248,240,61,'#090d2100',ink);rect(0,309,240,120,ink);
+}
+function drawTitle(){
+ if(!cover)cover=cache(240,427,poster);
+ cx.save();cx.scale(1.5,1.5);cx.drawImage(cover,0,0);eye(120,138,39,clock);
+ glow(120,224,32,gold,.19);hero(120,239,'n',false,1.5);
+ for(let i=0;i<54*GFX.count;i++){const x=Math.round((i*61+Math.sin(clock+i)*4+240)%240),y=~~(258-(i*41+clock*(2+i%5))%240);rect(x,y,i%6?1:2,1,i%4?gold:mint);if(i%8===0)glow(x,y,6,gold,.55)}
+ cx.restore();
+ mid('P R O J E C T   3 3 0 1',31,mint,1.5);
+ for(let i=6;i>=0;i-=2)mid('ПОДСЛОЙ',61+i,i===0?white:i===2?'#ed967d':ink,7);
+ rect(87,122,186,21,'#181433de');mid('ПОСЛЕДНИЙ РЕЙС',126,gold,2);
+ for(let x of [77,283]){diamond(x,133,3,gold);rect(x<100?37:290,133,33,1,gold)}
+}
+function skyRoom(r,p,R){
+ sky(p,68,R);
+ if([0,3,4,5,8].includes(r.z))city(66,R,p[2],p[8],.8);
+ if(r.z===1||r.z===6)for(let i=0;i<25;i++){let x=R()*240|0;if(r.z===1)tree(x,68,p,R);else pine(x,69,18+R()*35|0,p[2],p[3],true)}
+ if(r.z===7)for(let i=0;i<6;i++)wire(8,12+i*6,209,35-i,19,'#efa1fa44');
+ if(r.z===2){
+ for(let x=0;x<240;x+=29){rect(x,0,6,66,p[2]);rect(x,0,1,66,p[7]);for(let y=0;y<62;y+=11){rect(x+6,y,23,10,'#260f28');for(let j=7;j<27;j+=3){let h=R()*5+3|0;rect(x+j,y+10-h,2,h,[p[7],p[4],p[3],'#b37c6b'][R()*4|0]);rect(x+j,y+8,2,1,'#fff39266')}}}}
+ if(r.z===5||r.name.includes('Перрон')||r.id==='wake'||r.id==='home'){
+ let x=r.ex.n?142:76;rect(x,31,96,33,'#1c1837');rect(x+1,34,94,25,'#ac3e60');rect(x,34,96,2,'#ffa671');rect(x,52,96,2,'#fdd089');for(let i=x+3;i<x+91;i+=13){rect(i,38,11,12,ink);grad(i+1,39,9,10,'#fff9bc','#f78e67');rect(i+5,39,1,10,'#814068');rect(i,54,5,1,'#7e2850');glow(i+4,43,12,gold,.27)}
+ for(let i=x+10;i<x+96;i+=26)disk(i,61,4,ink)
+ }
+ for(let j=0;j<2;j++)wire(-2,4+j*5,242,8+j*2,16+j*4,p[2]);
+ for(let i=0;i<11;i++){let x=10+i*22,y=13+(x/240)*(1-x/240)*80|0;rect(x,y,2,2,i%2?gold:mint);glow(x,y,6,gold,.42)}
+ stationArt(r,p,R);
+ for(let x=0;x<240;x+=16){rect(x,60,15,8,p[2]);rect(x,60,15,1,p[7]);rect(x+2,61,2,4,p[3])}
+ if(r.ex.n){
+ for(let i=0;i<8;i++){rect(102-i,43+i*3,36+2*i,3,p[2]);rect(102-i,43+i*3,36+2*i,1,p[7])}
+ for(let x of [97,143]){rect(x-4,27,9,42,p[2]);rect(x-3,31,3,35,p[3]);rect(x-6,24,13,5,p[2]);rect(x-5,24,11,1,p[8]);lantern(x,39)}
+ }
+}
+function water(x,y,w,h,R,p){
+ grad(x,y,w,h,'#121735','#274578');rect(x,y,w,2,ink);rect(x,y+h-1,w,1,p[8]+'aa');
+ for(let i=0;i<w*h/22;i++){let a=x+~~(R()*(w-6)),b=y+2+~~(R()*(h-3));rect(a,b,2+~~(R()*5),1,R()<.25?'#8ce8ff91':'#5172a392')}
+}
+function tileScene(r){
+ let R=rand(seed(r.id)),p=zones[r.z];skyRoom(r,p,R);
+ grad(0,66,240,214,p[5],p[2]);
+ const n=r.ex.n,s=r.ex.s,e=r.ex.e,w=r.ex.w;
+ for(let j=4;j<17;j++)for(let i=0;i<15;i++){
+ let x=i*16,y=j*16;
+ const trail=(i>=6&&i<=8&&((j<=9&&n)||(j>=9&&s)))||(j>=8&&j<=10&&((i<=7&&w)||(i>=7&&e)))||(Math.abs(i-7)+Math.abs(j-9)<3);
+ let c=trail?p[6]:p[5];rect(x,y,16,16,c);rect(x,y,16,1,p[2]+'77');rect(x,y,1,16,p[2]+'88');rect(x+1,y+1,15,1,p[7]+'50');rect(x+1,y+2,1,13,p[7]+'50');
+ if(R()<.38)rect(x,y,16,16,p[7]+'1e');
+ for(let z=0;z<4;z++)rect(x+(R()*13|0),y+(R()*15|0),1+(R()*3|0),1,R()<.8?p[7]+'73':p[2]+'88');
+ if(trail&&(i+j)%4===0){diamond(x+8,y+8,3,p[7]);diamond(x+8,y+8,2,p[5]);rect(x+8,y+8,1,1,p[8]+'88')}
+ if(!trail&&R()<.52)for(let v=0;v<4;v++){let u=x+~~(R()*14),d=y+(R()*12|0);rect(u,d,1,4,p[7]);if(v===1)rect(u-1,d,2,1,p[8]);rect(u+1,d+2,1,2,p[7])}
+ }
+ carpet(r,p,R);
+ if(r.z===5||r.id==='home'||r.id==='zero'){for(let y=64;y<270;y+=8)rect(109,y,22,3,'#1e152988');for(let x of [113,126]){rect(x,64,3,206,'#19142f');rect(x,64,1,206,'#ea9979')}}
+ for(let i=0;i<15;i++){if(i<6||i>8||!s){let x=16*i;rect(x,256,16,24,p[2]);rect(x,256,15,3,p[7]);rect(x+1,260,12,3,p[6]);rect(x+3,264,1,12,p[5])}}
+ for(let j=4;j<17;j++)for(let i of [0,14]){
+ if((i?e:w)&&j>=8&&j<=10)continue;
+ let x=i*16,y=j*16;rect(x,y,16,16,p[2]);rect(x+2,y,12,14,p[3]);rect(x+2,y,12,2,p[7]);rect(i?x:x+14,y,2,16,p[7]);
+ if(j%3===1){if([1,6].includes(r.z))pine(x+8,y+9,34,p[2],p[3],r.z===6);else lantern(x+8,y+2,p[8])}
+ }
+ for(const [a,b,k,l,typ] of r.blocks){
+ let x=a*16,y=b*16,w=k*16,h=l*16;
+ if(typ==='~'){water(x,y,w,h,R,p);continue}
+ rect(x-2,y+3,w+4,h+2,'#090a208c');
+ if(typ==='tree'||r.z===1||r.z===6){for(let i=x+8;i<x+w;i+=16)for(let j=y+15;j<=y+h;j+=16)if(r.z===6)pine(i,j,28+(R()*12|0),p[2],p[3],true);else tree(i,j,p,R,.95);continue}
+ for(let i=x;i<x+w;i+=16)for(let j=y;j<y+h;j+=16){
+ rect(i,j-6,16,22,p[2]);rect(i+1,j-5,14,11,p[7]);rect(i+2,j-4,12,9,p[6]);rect(i+1,j+7,14,7,p[5]);
+ if(r.z===2||typ==='lib'){for(let t=2;t<=13;t+=3){rect(i+t,j-3,2,8,R()<.5?gold:p[4]);rect(i+t,j+8,2,5,p[7])}}
+ else if(r.z===7||r.z===3){diamond(i+8,j-1,6,p[2]);diamond(i+8,j-1,4,p[4]);diamond(i+8,j-2,2,white)}
+ else {for(let v=0;v<3;v++)rect(i+3,j-2+v*2,9,1,p[2]);for(let v=0;v<3;v++)rect(i+3+v*3,j+9,2,1,R()>.5?p[8]:p[7])}
+ }}
+ for(let i=0;i<12;i++){let x=R()*240|0;if(x>84&&x<156)continue;if(r.z===6)pine(x,291,30+R()*16|0,p[2],p[3],true);else tree(x,297,p,R,.8)}
+ for(let x of [27,213]){rect(x-1,60,3,29,p[2]);rect(x-4,85,9,4,p[2]);lantern(x,62);glow(x,80,35,gold,.14)}
+ glow(120,132,106,p[8],.055);
+}
+/* Архитектура станций и детали, которые меняются по ходу пути */
+function ring(x,y,r,c,s=1){
+ for(let i=0;i<r*7;i++)rect(Math.round(x+r*Math.sin(i/r)),Math.round(y+s*r*Math.cos(i/r)),1,1,c)
+}
+function stationArt(r,p,R){
+ const id=r.id,u=p[8],z=r.z;
+ if(['wake','rail','home','last','cross','platform'].includes(id)){
+ let x=r.ex.n?49:37;
+ rect(x-24,18,49,36,ink);rect(x-23,19,47,33,p[7]);rect(x-22,20,45,31,ink);rect(x-19,33,39,1,p[7]);
+ text(id==='home'?'ФИНАЛ':'РЕЙС',x,24,gold,1,'center');text('03:01',x,38,mint,1,'center');rect(x-16,54,3,6,ink);rect(x+14,54,3,6,ink);
+ glow(x,34,36,pink,.12)
+ }
+ if(z===4){
+ const x=['east','west','port'].includes(id)?49:181;
+ for(let i=0;i<25;i++){let w=6+~~(i/7);rect(x-w,32+i,w*2,1,i%10<5?'#f8c793':'#bd495d');rect(x+3,32+i,w-3,1,'#48174768')}
+ rect(x-9,29,18,5,ink);rect(x-5,20,10,10,gold);rect(x-2,21,4,7,white);
+ for(let j=0;j<6;j++)rect(x-j-2,14+j,4+2*j,1,'#c64460');
+ for(let i=0;i<62*GFX.count;i++){let q=x<100?x+5+i:x-6-i;rect(q,25-~~(i*.12),1,2+~~(i*.22),'#ffdf961d')}
+ glow(x,24,23,gold,.55);
+ for(let j=0;j<4;j++){let a=R()*42+6|0,b=R()*15+7|0;wire(a,b,a+6,b,2,p[8]);wire(a+6,b,a+12,b,2,p[8])}
+ }
+ if(z===5&&['clock','tracks','depot','square'].includes(id)){
+ let x=52;rect(x-13,24,27,35,'#2b1834');disk(x,28,19,p[2]);disk(x,28,17,p[4]);disk(x,28,15,p[2]);
+ for(let i=0;i<12;i++)diamond(x+Math.round(13*Math.sin(i*.524)),28+Math.round(13*Math.cos(i*.524)),1,gold);
+ rect(x,18,1,11,white);rect(x,28,8,1,white);diamond(x,28,2,gold);glow(x,28,29,pink,.2)
+ }
+ if(z===6&&id!=='frost'||z===8&&id!=='home'&&id!=='zero'){
+ for(let x of (r.ex.n?[48,188]:[48,120,188])){
+ let y=30+(R()*10|0);
+ rect(x-21,y,43,61-y,p[5]);rect(x+10,y-13,6,14,p[2]);
+ for(let k=y;k<61;k+=3)rect(x-21,k,43,1,p[7]);
+ for(let i=0;i<18;i++){let k=i*1.5|0;rect(x-k,y-14+i,k*2+1,1,p[3]);rect(x-k,y-14+i,4,1,z===6?'#b2dffa':p[4]);rect(x+k-3,y-14+i,4,1,z===6?'#faf7ff':p[7])}
+ rect(x-23,y+4,46,2,ink);rect(x-4,y+8,9,60-y-8,ink);rect(x+1,y+13,1,1,gold);
+ for(let f of [x-14,x+14]){rect(f-4,y+7,9,10,ink);rect(f-3,y+8,7,8,gold);rect(f,y+8,1,8,p[3]);rect(f-3,y+11,7,1,p[3]);glow(f,y+11,15,gold,.32)}
+ }
+ }
+ if(z===7&&id!=='zenith'){
+ let x=id==='night'?120:52;disk(x,29,18,'#271344');disk(x-3,26,14,id==='night'?'#040718':p[4]);ring(x,29,31,mint,.27);ring(x,29,27,p[8],.23);star(x+25,24,white,2);glow(x,29,32,pink,.19)
+ }
+ if(z===3||z===1){
+ for(let a of [45,191]){
+ rect(a-4,29,9,31,p[2]);wire(a,35,119,16,20,p[2]);rect(a-2,35,1,23,p[8]);diamond(a,27,9,p[2]);diamond(a,27,6,p[8]);diamond(a,27,4,p[3]);diamond(a,27,2,white);glow(a,27,22,u,.4)}
+ }
+}
+function carpet(r,p,R){
+ const z=r.z,id=r.id,u=p[8],a=p[2],b=p[7],hasBoss=r.ents.some(e=>e.t==='boss');
+ cx.save();
+ if(hasBoss||z===7||id==='secret'){
+ for(let rad of [33,37,55,58,68])ring(120,151,rad,u+'65',.86);
+ for(let i=0;i<16;i++){
+ let x=120+Math.round(Math.cos(i*Math.PI/8)*58),y=151+Math.round(Math.sin(i*Math.PI/8)*50);
+ diamond(x,y,4,a);diamond(x,y,2,u);if(i%2===0)wire(x,y,240-x,302-y,u===mint?4:0,u+'36')
+ }
+ glow(120,151,72,u,.11)
+ }else if(z===8||z===2){
+ for(let i=0;i<146;i+=4){
+ rect(17,82+i,205,1,a+'46');for(let j=0;j<3;j++)rect(20+~~(R()*192),83+i,11,1,b+'50')
+ }
+ rect(92,67,56,189,a);rect(94,67,52,189,'#7c3050');for(let i of [95,98,140,143])rect(i,67,1,189,'#e9986788');
+ for(let j=77;j<246;j+=17){diamond(120,j,6,'#a94958');diamond(120,j,4,'#7c3050');diamond(120,j,2,'#fbb77577')}
+ if(z===8)for(let y=109;y<223;y+=6)rect(61,y,118,1,'#fca54c22')
+ }else if(z===6){
+ for(let i=0;i<85;i++){let x=22+~~(R()*194),y=70+~~(R()*182);disk(x,y,~~(R()*8+2),'#cfe8ff20',.54)}
+ for(let i=0;i<26;i++){let x=120+~~(Math.sin(i*.37)*14)+(i%2?3:-3),y=i*7+72;rect(x,y,2,3,a+'90');rect(x,y+4,2,1,a+'7b')}
+ }else if(z===1){
+ for(let i=0;i<120;i++){
+ let x=~~(R()*205)+16,y=~~(R()*182)+70;
+ if(x>97&&x<142||y>134&&y<169)continue;
+ disk(x,y,3+~~(R()*6),'#0e292e66',.65);rect(x,y-4,1,5,b);
+ rect(x-1,y-5,3,2,i%2?pink:gold);rect(x,y-6,1,4,'#ffda8a')
+ }
+ }else if(z===4){
+ for(let y=70;y<=251;y+=8){
+ rect(18,y,205,2,'#14203888');rect(18,y+2,205,1,'#96d2e738');
+ for(let i=0;i<5;i++)rect(R()*192+19|0,y+3+~~(R()*4),7,1,'#0d25468a')
+ }
+ for(let x of [25,212])for(let i=0;i<8;i++)rect(x,75+i*23,2,2,'#8bcdee')
+ }else if(z===0||z===5){
+ for(let x of [27,200]){
+ let w=13;for(let i=0;i<9;i++){let y=77+21*i;if(Math.abs(y-151)<17)continue;
+ rect(x,y,w,15,a);rect(x+1,y+1,w-2,13,b);for(let j=0;j<5;j++)rect(x+2,y+2+j*2,9,1,a)}
+ }
+ for(let y of [89,217])for(let x=20;x<225;x+=8){rect(x,y,6,2,'#f1c49173');rect(x+1,y-1,6,1,'#f1c49173')}
+ }
+ cx.restore()
+}
+function life(r,p){
+ const t=clock;
+ if(r.z===4){
+ for(let [x,y,w,h,k] of r.blocks)if(k==='~')for(let i=0;i<2;i++){
+ let a=x*16+8+~~((w*8-9)*(1+Math.cos(t*.55+i*4))),b=y*16+~~(h*8+Math.sin(t+i*3)*6);
+ disk(a,b,3,i===0?gold:pink,.48);diamond(a+4*Math.sign(Math.sin(t*.55+i*4)),b,2,gold)
+ }
+ }
+ if(r.z===6||r.z===8&&r.id!=='zero'&&r.id!=='home'){
+ for(let i=0;i<4;i++){const j=~~((t*8+i*5)%20);disk(61+Math.floor(Math.sin(t+j*.17)*3),18-j,2+~~(j/9),'#efeaff59')}
+ }
+ if(r.z===7)for(let i=0;i<2;i++){let x=~~(130+Math.cos(t+i*2)*88),y=~~(22+Math.sin(t+i*2)*17);star(x,y,gold,2)}
+ if(r.id==='wake'||r.id==='home'){for(let i=0;i<6;i++)rect(82+i*13,39+Math.round(Math.sin(t+i)),8,8,'#ffff9c26')}
+ if(r.id==='gate'||r.id==='beds'||r.id==='pond'){
+ for(let i=0;i<4;i++){let x=~~(52+i*41+12*Math.sin(t+i)),y=~~(91+16*Math.cos(t*1.5+i));let a=~~(Math.abs(Math.sin(t*8))*4);rect(x-a,y,a*2+1,2,'#acf781');rect(x,y-1,1,5,white);glow(x,y,6,mint,.4)}
+ }
+}
+
+const chapters=['Ключ под крылом','Город под водой','Безбилетные','Почта на снегу','Обратная сторона','Четвёртое место'],roman=['I','II','III','IV','V','VI'];
+const ROOMS={},opposite={n:'s',s:'n',e:'w',w:'e'},dirs={n:[0,-1],s:[0,1],e:[1,0],w:[-1,0]};
+const layouts=[
+ [[2,6,3,1],[10,6,3,1],[2,12,2,2],[11,12,2,2]],
+ [[2,7,4,1],[9,11,4,1],[3,12,1,2],[11,5,1,2]],
+ [[1,5,4,3,'~'],[10,11,4,4,'~'],[3,10,2,2],[10,6,2,1]],
+ [[3,5,1,3],[5,10,1,4],[9,5,1,4],[11,11,1,3],[2,12,2,1]],
+ [[2,5,3,2,'tree'],[11,5,2,2,'tree'],[2,12,3,2,'tree'],[10,12,3,2,'tree']],
+ [[1,10,5,2,'~'],[9,7,5,2,'~'],[4,5,2,2],[10,12,2,1]],
+ [[2,6,1,2],[12,6,1,2],[4,8,2,1],[9,8,2,1],[3,12,1,2],[11,12,1,2]],
+ [[2,5,2,3],[11,5,2,3],[2,11,2,3],[11,11,2,3],[6,11,3,1,'~']],
+ [[1,6,5,1],[9,6,5,1],[1,12,5,1],[9,12,5,1]],
+ [[1,5,4,1],[10,5,4,1],[2,8,2,1],[11,8,2,1],[1,12,4,3,'~'],[10,12,4,3,'~']]
+];
+function room(id,name,z,l,...ents){ROOMS[id]={id,name,z,ch:Math.max(0,z-3),blocks:layouts[l],ex:{},lock:{},ents}}
+function link(chain){let [id,...rest]=chain.split(' ');for(let n of rest){let [d,j,flags]=n.split(':');ROOMS[id].ex[d]=j;ROOMS[j].ex[opposite[d]]=id;if(flags)ROOMS[id].lock[d]=flags.split(',');id=j}}
+const obj=(id,spr,x=7,y=8,t='story')=>({id,spr,x,y,t}),npc=(id,spr,x,y)=>obj(id,spr,x,y,'npc'),boss=k=>obj(k,({toll:'bell',driver:'tram',snowy:'owl',twin:'mask'})[k]||k,7,7,'boss'),
+ lamp=(x=4,y=9)=>obj('light','lamp',x,y,'save'),shop=(x=10,y=9)=>obj('proxy','proxy',x,y,'shop'),foe=(id,k,x=7,y=9)=>({...obj(id,k,x,y,'foe'),k}),
+ sign=(msg,x=10,y=9)=>({...obj('sign','sign',x,y,'sign'),msg}),loot=(id,it,x=4,y=9)=>({...obj(id,'chest',x,y,'loot'),it}),frag=(id,x=7,y=7)=>obj(id,'frag',x,y,'frag'),letter=(id,x,y)=>obj(id,'letter',x,y,'letter');
+room('wake','Перрон забвения',0,4,lamp(4,10),npc('echo','echo',9,8),sign('Вещи, потерянные в электричке, хранятся месяц. Люди — пока о них помнят.',5,7));
+room('hall','Коридор ошибок',0,8,foe('g1','glitch'),loot('c1','packet',11,8),sign('Золотое имя — знак примирения. Выбери «Пощада». А если тяжело, включи щадящий бой в настройках.',3,10));
+room('cross','Развилка кабелей',0,6,lamp(),foe('g2','glitch',9,10),sign('Внизу лежит первая цифра. Ещё две ищи там, где отдыхают и читают.',6,6));
+room('dump','Свалка памяти',0,7,frag('f1',7,13),loot('c2',25),letter('a',10,8));
+room('gate','Врата сада',1,0,shop(),npc('kit','cat',4,9));
+room('beds','Грядки реле',1,6,foe('m1','moth',5,10),foe('s1','slime',10,9),obj('sw1','box',9,13));
+room('nook','Тихий уголок',1,2,frag('f2',4,13),obj('sw2','box',6,6),npc('nest','cat',10,9));
+room('pond','Пруд охлаждения',1,5,foe('m2','moth',4,8),foe('s2','slime',7,11),lamp(11,10),loot('c3','cache',3,13));
+room('door','Ворота двух реле',1,4,npc('garden','echo',6,8),sign('Громче всех в саду жужжат два реле. Одно среди грядок, другое — в Тихом уголке.'));
+room('stacks','Стеллажи',2,3,foe('w1','worm',4,7),foe('w2','worm',10,10),frag('f3',12,6));
+room('desk','Стол архивариуса',2,8,lamp(),npc('five','five',8,8),sign('Хранилище свидетелей. Замок с тремя гнёздами. Ни одного ключа. Осколки принимаются.',11,10));
+room('secret','Комната второго глаза',2,0,npc('witness','witness',8,8));
+room('seals','Зал печатей',2,6,foe('l1','seal'),loot('c4','tea',11,9),obj('stamp','post',7,6));
+room('stair','Подножие башни',3,9,lamp(),shop(),sign('Настройка слуха. Слушай. Ответь. Подожди. Нельзя торопить тех, кто так долго молчал.',7,6));
+room('arena','Гнездо Цикады',3,0,boss('keeper'));
+link('wake e:hall:echo e:cross n:gate n:beds e:pond n:door n:stacks:sw1,sw2 e:desk n:seals:five n:stair:stamp n:arena');
+link('cross s:dump');link('beds w:nook');link('desk e:secret:f1,f2,f3');
+
+room('port','Причал № 17',4,2,npc('mara','mara',8,8),lamp());
+room('buoy','Затонувшая площадь',4,9,foe('b1','bell'),npc('dive','ray',10,6));
+room('west','Левый буй',4,5,obj('bass','box',4,8),foe('b2','slime',7,12),letter('b',10,10));
+room('east','Стеклянный док',4,1,obj('treble','box',9,6),foe('b3','ray',8,10),npc('bottle','boat',4,11));
+room('lock','Шлюз прилива',4,7,obj('tide','term',7,6),npc('ship','mara',10,9));
+room('wreck','Затонувшая каюта',4,8,loot('p1',58),npc('keyboat','boat',10,9),sign('В судовом журнале все даты одинаковые. Под последней кто-то аккуратно дописал «ещё раз».',7,11));
+room('dock','Рыбный рынок',4,2,lamp(),shop(),npc('pier','mara',7,6));
+room('deep','Дно колокола',4,9,boss('toll'));
+link('arena n:port:keeper n:buoy:mara w:west');link('buoy e:east n:wreck');link('buoy n:lock n:dock:tide n:deep');
+
+room('rail','Остановка «Пепел»',5,8,lamp(),npc('red','fox',9,8));
+room('square','Рынок минут',5,6,foe('t1','tram',7,11),npc('watch','owl',4,9));
+room('lost','Бюро находок',5,0,obj('ticket','post',7,7),npc('lostcat','cat',4,9),loot('tr1',38,10,10));
+room('clock','Часовая мастерская',5,3,obj('clock','term',10,7),foe('t2','bell',4,10));
+room('tracks','Стрелочный пост',5,1,obj('tracks','box',7,8),sign('Никогда не переводи стрелку, пока на ней сидит кот. Он всё равно знает дорогу лучше тебя.',4,10));
+room('old','Вагон-ресторан',5,8,letter('c',4,8),npc('cook','fox',8,10),loot('tr2','tea',11,8));
+room('platform','Платформа 03',5,7,lamp(),shop(),npc('fare','fox',7,6));
+room('depot','Сердце вагона',5,0,boss('driver'));
+link('deep n:rail:toll n:square:red w:lost n:clock e:tracks n:platform:tracks n:depot');link('square n:tracks e:old');
+
+room('snow','Снежные ворота',6,4,lamp(),npc('feather','owl',9,8));
+room('yard','Двор почтальонов',6,1,foe('i1','post'),npc('prints','cat',4,11));
+room('roof','Ветреная крыша',6,9,obj('wind','box',6,7),foe('i2','moth',9,9));
+room('mail','Отдел возвратов',6,3,obj('sort','letter',7,7),npc('sack','owl',10,9));
+room('house','Дом без номера',6,0,npc('homeboy','five',7,8),letter('d',10,11));
+room('well','Пустой колодец',6,2,npc('bucket','boat',5,10),loot('ice1',65,10,8),foe('i3','post',7,12));
+room('school','Ночная школа',6,8,lamp(),shop(),npc('deskboy','five',7,7));
+room('frost','Гнездо метели',6,4,boss('snowy'));
+link('depot n:snow:driver n:yard:feather w:roof');link('yard e:mail n:house w:school:homeboy n:frost');link('house e:well');
+
+room('star','Мост астрономов',7,9,npc('lune','lune',8,7),lamp());
+room('lens','Кольцо телескопа',7,6,foe('o1','ear'),npc('shade','witness',11,9));
+room('mirror','Зал отражений',7,0,obj('prism','box',5,7),foe('o2','mask',9,11));
+room('planet','Планетарий',7,3,obj('orbit','term',10,7),letter('e',4,10));
+room('labs','Проявочная',7,8,npc('film','lune',8,8),loot('star1','tea'));
+room('night','Чёрное солнце',7,5,npc('loststar','ear',8,8),foe('o3','glitch',4,8));
+room('scope','Большая линза',7,4,lamp(),shop(),obj('lightup','box',7,7));
+room('zenith','Зенит',7,6,boss('twin'));
+link('frost n:star:snowy n:lens:lune w:mirror n:planet e:labs n:scope:film n:zenith:lightup');link('lens n:labs e:night');
+
+room('home','Перрон возвращения',8,4,lamp(),npc('return','echo',8,8));
+room('flat','Прихожая',8,8,npc('coat','cat',5,9),foe('h1','tram',9,10));
+room('kitchen','Кухня в 03:01',8,0,npc('cup','five',7,8),loot('tea1','tea'));
+room('room','Комната Эхо',8,3,obj('song','term',7,8),sign('На стене карандашные засечки. Все на одной высоте. Шестнадцать лет подряд.',10,10));
+room('hallway','Лестница без конца',8,1,obj('join','box',7,7),foe('h2','ear',10,9));
+room('attic','Чердак',8,7,npc('photo','letter',6,8),loot('end1',60,10,9));
+room('last','Последняя касса',8,9,lamp(),shop(),npc('line','echo',7,7));
+room('zero','Четвёртое место',8,0,boss('nul'));
+link('zenith n:home:twin n:flat:return w:kitchen');link('flat e:room n:attic');link('flat n:hallway n:last:join n:zero');
+const portals={n:[7,3],s:[7,16],w:[0,9],e:[14,9]},spawn={n:[7,5],s:[7,14],w:[1,9],e:[13,9]};
+const Rm=()=>ROOMS[S.room],flags=()=>S.flags,count=o=>Object.keys(o).length,peace=()=>!count(S.dead);
+const targets=[
+ ['echo','wake','Поговори с Эхо'],['sw1','beds','Запусти реле на грядках'],['sw2','nook','Найди второе реле'],['five','desk','Расспроси оператора №5'],['stamp','seals','Поставь печать'],['keeper','arena','Встреться с Цикадой'],
+ ['mara','port','Поговори с Марой'],['bass','west','Настрой левый буй'],['treble','east','Почини правый буй'],['tide','lock','Спусти воду в шлюзе'],['toll','deep','Разбуди звонаря'],
+ ['red','rail','Познакомься с Рыжим'],['ticket','lost','Забери пробитый билет'],['clock','clock','Останови часы'],['tracks','tracks','Переведи стрелки'],['driver','depot','Найди кондуктора'],
+ ['feather','snow','Найди почтальона'],['wind','roof','Подними антенну'],['sort','mail','Разбери письма'],['homeboy','house','Доставь письмо'],['snowy','frost','Встреться с Полярной'],
+ ['lune','star','Поговори с Луной'],['prism','mirror','Поверни зеркало'],['orbit','planet','Восстанови созвездие'],['film','labs','Прояви снимок'],['lightup','scope','Запусти телескоп'],['twin','zenith','Посмотри в отражение'],
+ ['return','home','Найди Эхо'],['cup','kitchen','Поговори с отцом'],['song','room','Закончи запись'],['join','hallway','Собери ключи'],['nul','zero','Займи своё место']
+];
+const goal=()=>Rm().ch===6?subgoal():targets.find(t=>!flags()[t[0]])||['nul','zero','Последний рейс'];
+const locked=(r,d)=>r.lock[d]?.some(k=>!flags()[k]);
+function toward(id,to){let q=[[id,null]],v=new Set([id]);for(let [a,d] of q){if(a===to)return d;for(let [k,b] of Object.entries(ROOMS[a].ex))if(!v.has(b)&&!locked(ROOMS[a],k)){q.push([b,d||k]);v.add(b)}}}
+function visible(e){if(e.t==='foe')return !(S.dead[e.id]||S.spared[e.id]);if(['frag','loot','letter','boss'].includes(e.t))return !flags()[e.id];return true}
+function valid(r,x,y){if(x<1||x>13||y<4||y>15)return Object.keys(r.ex).some(d=>d==='n'?x===7&&y===3:d==='s'?x===7&&y===16:d==='e'?x===14&&y===9:x===0&&y===9);return !r.blocks.some(([a,b,w,h])=>x>=a&&x<a+w&&y>=b&&y<b+h)}
+// У каждой линии свой смотритель. Его можно уговорить или победить.
+const guards=[
+ ['echo','g1','hall','e','Встреть Глюка-кроху'],
+ ['mara','b1','buoy','n','Поговори с бакеном'],
+ ['red','t1','square','w','Разберись с Билетиком'],
+ ['feather','i1','yard','e','Проверь сортировщик'],
+ ['lune','o1','lens','w','Найди источник шума'],
+ ['return','h1','flat','w','Встреть старый билет']
+];
+for(let [after,k,place,dir,goal] of guards){
+ targets.splice(targets.findIndex(t=>t[0]===after)+1,0,[k,place,goal]);
+ ROOMS[place].lock[dir]=[k]
+}
+
+Object.assign(WHO,{mara:['МАРА','mara',480],fox:['РЫЖИЙ','fox',360],owl:['ПЕРО','owl',220],lune:['ЛУНА','lune',510],cat:['КОТ','cat',620],toll:['ЗВОНАРЬ','bell',290],driver:['КОНДУКТОР','tram',160],snowy:['ПОЛЯРНАЯ','owl',360],twin:['БЛИЗНЕЦ','mask',250],me:['ТЫ','kid',400]});
+const letters={
+ a:['Черновик № 1','Мира, у нас задача. В вагоне было трое. На остановке вышли двое. Сколько осталось? Если скажешь «один», я выиграл. Папа.','На полях детским почерком: «А машиниста ты посчитал?»'],
+ b:['Открытка из порта','Пап, я пролила на тетрадь чай. Двойка поплыла. Догнала тройку. Теперь это утки.','В конверте две крохотные бумажные птицы. Одна мокрая.'],
+ c:['Оборот билета','Мире от кондуктора. Пропуск бессрочный. Распространяется на друзей, машинистов и котов, если они не против.','Вместо подписи — след маленькой лапы.'],
+ d:['Заявление','Прошу разрешить мне самой выбирать, на какой остановке выходить. Подпись: Эхо.','На обороте семнадцать штампов: «Решение должен принять взрослый».'],
+ e:['Неотправленное','Мира, я наконец понял твой ответ. Всё это время я даже не спрашивал, куда хотел поехать машинист.','Если встретишь его, уступи ему место у окна. Я постою. Папа.']
+};
+const mailCount=()=>Object.keys(letters).filter(k=>flags()[k]).length;
+const extra=[
+ ['kit','Кот с двумя домами','Загляни в Тихий уголок и к коту у Врат сада.'],
+ ['ship','Дрейфующий ключ','Ищи лодку в каюте, затем Мару у шлюза.'],
+ ['watch','Свободная минута','Отнеси обед из ресторана на Рынок минут.'],
+ ['prints','Следы на снегу','Загляни в колодец и во Двор почтальонов.'],
+ ['loststar','Звезда за ухом','Расспроси Свидетеля и найди Чёрное солнце.'],
+ ['witness','Второй глаз','Три осколка. Свалка, Тихий уголок и Стеллажи.'],
+ ['photo','Семейный альбом','Собери пять писем и вернись на Чердак.']
+];
+const openings={
+ wake:['В задаче было три пассажира. Двое вышли. Сколько осталось?','Ты написал «один». Решатель задумался.','На экране появилось: «А ты?»','За спиной хлопнули двери. В руке — чужой билет до конечной.','echo|Эй! В синем капюшоне! Ты меня слышишь?'],
+ cross:['На табло твоё место. Вагон 03, кресло 04. Номер пассажира стёрт.','nul|не заполняй пустую строку. я там живу.','echo|Обычно NULL говорит только со мной. Не бойся. Ему просто не с кем ехать.'],
+ gate:['По проводам вместо тока ползут жуки. Крошечные лапки аккуратно обходят места спайки.','echo|Слышишь, как гудит сад? Два реле ещё спят. Нам нужно разбудить оба.'],
+ stacks:['Здесь пахнет бумагой и перегретым пластиком. На корешках — одинаковый вопрос. Ответы на всех разные.','echo|Если увидишь мужчину в жёлтом, спроси про мой почерк. Почему-то он мне знаком.'],
+ arena:['Под самым потолком что-то шевелится. Башня оказывается пустым панцирем. Кто-то огромный вырос из него совсем недавно.'],
+ port:['Северная дверь башни выходит прямо в море. На дне светятся окна.','echo|Здесь когда-то был вокзал. Смотри, даже часы ещё идут. Стрелка плывёт!','В кармане дрожит ключ. На нём проступает слово «СЛУХ».'],
+ buoy:['Под водой загораются два буя. Слева зовут на помощь. Справа просто считают до трёх.','nul|выбирай, кого услышать первым. остальные привыкли ждать.'],
+ rail:['Последний поезд прибыл ровно семнадцать лет назад. Объявление о его задержке всё ещё обновляется каждую минуту.','echo|Наш билет теплеет. Где-то рядом кто-то компостирует время.'],
+ platform:['Из-за поворота показался пустой вагон. Все поручни в нём тянутся вниз, как корни.','Из динамика: «Сначала выпустите тех, кто уже приехал». Никто не выходит.'],
+ snow:['Снежинка тает на ладони. Остаётся точка. Вторая — запятая. Скоро из них можно будет сложить письмо.','echo|Раньше я любила снег. Странно… Раньше у меня не было никакого «раньше».'],
+ house:['У дома нет номера. На косяке видны две отметки роста. Верхняя подписана «папа в шляпе».'],
+ star:['Купол обсерватории открыт. Сверху видно дно того самого моря. По стеклу скользят бумажные утки.','nul|осторожнее с телескопом. однажды меня там заметили. и тут же вычеркнули.'],
+ home:['Снова тот же перрон. За семнадцать лет ни одна лампа не перегорела. Только теперь ты видишь, кто их меняет.','Девочка в промокших ботинках аккуратно выворачивает из фонаря маленькое солнце.'],
+ flat:['В прихожей на четыре крючка висят три пальто. Четвёртый крючок тёплый.','nul|раньше здесь висела фуражка. я не помню, какого цвета.'],
+ last:['У кассы лежит пробойник. Вместо дырок он оставляет на билетах отпечатки пальцев.','echo|Если что-то забыли, сейчас можно вернуться. Карта помнит фонари.'],
+ zero:['Три ключа поворачиваются в пустом воздухе. Двери сходятся за спиной.','В кабине никого. На полу, от педали до окна, тянутся маленькие мокрые следы.']
+};
+const bossIntro={
+ keeper:['keeper|Вижу твой билет. Нет, я не отдам ключ за цифры.','keeper|Каждую ночь я слышу, как под городом звонит колокол. Семнадцать лет я отвечаю ему. Ты хоть раз дослушаешь?'],
+ toll:['toll|Весь город спит у меня под языком. Один удар, и люди вспомнят, что им давно пора домой.','toll|Кому-то из них идти некуда. Я обещал молчать.'],
+ driver:['driver|Ваш билет действителен на вчера. Вчера закончилось. Штраф — одно хорошее воспоминание.','echo|У меня их совсем мало. Можно заплатить чем-нибудь смешным?','driver|Смешное тоже хорошее. К оплате принимается.'],
+ snowy:['snowy|Я хранила это письмо семнадцать зим. Внутри было тепло, хоть немного.','snowy|Когда конверт опустел, я впервые увидела, что у меня замёрзли крылья.'],
+ twin:['twin|Вы с Эхо похожи. Одна родилась из вопроса. Другой — из крошечной поправки на полях.','twin|Покажи мне, кто из вас останется, если погаснет свет.'],
+ nul:['nul|я вёл этот поезд с первой строчки задачи. пока девочка не спросила про машиниста, никто меня не замечал.','nul|теперь ты здесь. ты и есть её вопрос. если найдётся ответ, зачем мы оба будем нужны?','me|А если я спрошу, куда хочешь поехать ты?','nul|я… не знаю. я умею только вести.']
+};
+const outcomes={
+ keeper:['keeper|Возьми ключ. В нём самый первый звук, который здесь записали. Смех девочки.','echo|Это я так смеюсь, когда чихаю. Ты только никому!','По ту сторону башни шумит прибой. До этого ты считал его помехами.'],
+ toll:['toll|Слышишь? Окна открываются. А я так боялся разбудить город.','mara|Смотри! С балкона мне машут. Это же мама! Столько лет я ныряла не к тому дому.','Второй ключ пахнет солью. На бородке выбито «ВРЕМЯ».'],
+ driver:['driver|Проверка окончена. Ваш поезд отправляется, как только вы к этому готовы. Какой ужасный график.','Кондуктор протягивает тебе письмо без марки.','driver|Доставь лично. Получатель всё время стоит на перроне. Даже когда спит.'],
+ snowy:['snowy|Держи последнее перо. Поставишь точку, когда закончишь. А если захочешь продолжить, поставь запятую.','На пере проступает надпись «ИМЯ». Третий ключ найден.'],
+ twin:['twin|Ни разу ещё не удавалось проявить этот кадр целиком. Смотри в левый угол.','У края снимка сидишь ты. На коленях кошка. А в лобовом стекле отражается чья-то фуражка.','echo|Четвёртый. Мы забыли про четвёртого.'],
+ nul:['nul|хочу у окна. можно я хоть одну остановку посмотрю в сторону?','Эхо снимает с твоего билета узкую полоску бумаги. Под ней четвёртая строчка. Совсем пустая.']
+};
+const darkEnd={
+ keeper:'Ключ падает на пол. Сад на миг замолкает. В тишине отчётливо слышно колокол под водой.',
+ toll:'Из треснувшей бронзы выпадает второй ключ. Никто не звонит. В дальнем доме загорается одно окно.',
+ driver:'В опустевшем вагоне остаётся письмо. Получатель — человек на перроне. Эхо сама объявляет следующую остановку.',
+ snowy:'Из снега торчит одинокое перо. Третий ключ. На пальцах остаётся сажа от букв.',
+ twin:'Зеркало теряет серебро. За ним — фотография кабины. В стекле отражается фуражка.',
+ nul:'Место машиниста свободно. В лобовом стекле теперь отражаешься ты.'
+};
+function decision(id,title,options){ask(title,options.map(([name,reply,key])=>[name,()=>{flags()[id]=key;if(key==='friend')S.items.push('cache');if(key==='sell')S.bits+=60;save();say(reply)}]))}
+function gift(id,msg,bits=35){flags()[id]=1;S.bits+=bits;S.hp=maxhp();SFX.save();save();say([...msg,'Поручение выполнено. +'+bits+' бит. Здоровье восстановлено.'])}
+function story(e){
+ let id=e.id,f=flags(),on=f[id],k=count(S.dead);
+ const mark=(lines,fn)=>{f[id]=1;save();say(lines,fn)};
+ if(e.t==='boss'){save();return say([k>0&&'На обивке осталось следов пыли: '+k+'.',...bossIntro[id]],()=>fight(id,id))}
+ if(on&&revisit[id])return say([revisit[id]]);
+ switch(id){
+ case 'echo':return say(['echo|Ого. У тебя есть тень! У меня была, но я отдала её одному испуганному человеку. Он боялся ходить один.','echo|Я Эхо. Здесь, в Подслое, оказываются стёртые ответы. А ты откуда?'],()=>decision('echo','Что ответить?',[
+ ['Я ищу выход',['echo|Тогда вместе. Мне нужен тот, кто придумал эту задачу. Вдруг он помнит, как меня зовут?','echo|У башни есть ключ. Иди направо, потом вверх, к саду. Золотые фонари лечат.'],'exit'],
+ ['Я тоже боюсь',['echo|Дай руку. Я умею бояться за двоих! Когда станет трудно, я помогу.','Эхо кладёт в карман горячий кэш.','echo|Направо и вверх, к башне. Золотые фонари лечат, а я буду рядом.'],'friend']]));
+ case 'sw1':case 'sw2':if(on)return say(['Реле тихо гудит в такт твоим шагам.']);return puzzle(id);
+ case 'kit':return f.nest?gift(id,['cat|А, ты от второго меня. Привет мне!','Кот устраивается на своём же хвосте и начинает мурлыкать на два голоса.']):say(['cat|Там, в Тихом уголке, тоже я. Скажи мне, что я уже поел. А то опять поем.']);
+ case 'nest':return mark(['cat|Спасибо за беспокойство. Я тоже поел. Скажи об этом мне у Врат сада.','Две одинаковые миски. На одной написано «дубль».']);
+ case 'garden':return say([peace()?'echo|У каждого жука своя нота. Даже у того, который совсем не попадает.':'echo|Я сбиваюсь. В нашей песне теперь есть паузы.']);
+ case 'five':return mark(['five|Ты из верхнего окна? Раньше я тоже там работал. Оператор №5. Писал для помощника задачки, пока дочка делала уроки.','five|Однажды она добавила к задаче про вагон строчку от руки. Архитектор назвал её помехой и убрал. С тех пор внизу ходит поезд.','echo|А как звали твою дочку?','five|Не могу произнести. Имя осталось на письме, которое я не отправил.','Он заворачивает печать в носовой платок.','five|Заверь билет в следующем зале. А когда встретишь Цикаду, выслушай её до конца.']);
+ case 'witness':S.armor='eye';return gift(id,['witness|Я — Второй глаз. Первый смотрит на тебя. Я слежу, чтобы он иногда моргал.','witness|На каждом снимке вагона кто-то лишний. Собери пять черновиков. Положи в альбом на чердаке.','Ты надеваешь Око свидетеля. Защита +5.']);
+ case 'stamp':return say(['На печати два положения. Одно для груза, второе для пассажиров. Билет у тебя один.','echo|Если что, я помещусь в кармане.'],()=>decision(id,'Кого вписать в билет?',[
+ ['Двоих пассажиров',['Чернила расползаются, но на билете умещаются оба имени.','echo|Ух ты. Моё первое собственное место.'],'two'],
+ ['Себя и ручную кладь',['echo|Тогда выбираю левый карман. В правом у тебя крошки.','Внутри кармана что-то сердито шуршит.'],'one']]));
+ case 'mara':return mark(['mara|Я Мара. Достаю вещи со дна. Ключи, трамваи, обещания. У тебя случайно нет запасного ведра?','mara|Мне нужно спустить воду. Мама ждёт меня на балконе. Я забыла этаж и теперь ныряю по очереди.','mara|Запусти оба буя. На площади поверни налево и направо, затем к шлюзу. Под водой можно слушать глазами.']);
+ case 'dive':return say(['Скат рисует в воде два круга. На пересечении появляется короткое слово.','«Жди». Он ныряет, всплывает и приносит крошечную пуговицу. Теперь вы друзья.']);
+ case 'bass':case 'treble':case 'clock':case 'tracks':case 'wind':case 'sort':case 'prism':case 'orbit':case 'lightup':case 'song':case 'join':{
+ let need=({tracks:['ticket','clock'],sort:['wind'],orbit:['prism'],join:['cup','song']})[id];
+ if(need?.some(a=>!f[a]))return say(['Не хватает детали. '+goal()[2]+'.']);
+ if(on)return say(['Механизм тихонько гудит. Больше ничего менять не нужно.']);return puzzle(id)}
+ case 'tide':if(!f.bass||!f.treble)return say(['Два погасших индикатора. На схеме видно буи с обеих сторон площади.']);return say(['Белая линия на стене отмечает уровень моря. Ниже приписка: «Высота моей мамы в тапках».','mara|Можно выпустить воду тихонько, по капле. Или сразу открыть створки. Тогда течение унесёт все письма из почтовых ящиков.'],()=>decision(id,'Как открыть шлюз?',[
+ ['Вместе крутить вентиль',['Проходит целая ночь. Вы успеваете назвать каждую рыбу, которая проплыла мимо.','mara|Котлета машет тебе плавником. Кажется, ей нравится имя.'],'slow'],
+ ['Дёрнуть аварийный рычаг',['Серая волна разбрасывает письма по всему берегу. Эхо ловит одно. В нём только адрес.','mara|Теперь придётся собирать их по домам. Хорошо, что я умею нырять.'],'fast']]));
+ case 'bottle':return say(['Записка в бутылке: «Мара, твой ключ на затонувшем корабле за доком. И не забудь шапку. Мама».']);
+ case 'keyboat':return mark(['В кораблике ключ с номером квартиры. На бирке — имя Мары. Она ждёт у шлюза.']);
+ case 'ship':return f.keyboat?gift(id,['mara|Восемнадцатый! Это же выше уровня воды. Всё это время она была наверху!','Мара сжимает ключ так, что номер отпечатывается на ладони.']):say(['mara|На связке был адрес. Я выронила её в затонувшей каюте, за Стеклянным доком.']);
+ case 'pier':return say([f.ship?'mara|Ключ подошёл! Осталось найти маму. Дверь я оставила открытой.':'mara|Ищи звонаря на самом дне. Он очень большой. И очень боится громких звуков.']);
+ case 'red':return mark(['fox|Ваш билет, пожалуйста. Нет-нет, я не кондуктор. Я просто тренируюсь.','fox|Кондуктор берёт плату минутами. С каждой проверкой вагон становится старше. Я уже дважды стал дедушкой.','fox|Забери билет в бюро слева. Там же есть проход к часам. Останови их, потом переведи стрелки на север.']);
+ case 'watch':return f.cook?gift(id,['owl|Мой обед! За это держи целую минуту, когда никто ничего от тебя не хочет.','Вы сидите рядом и смотрите, как чай перестаёт дымиться. Никто не проверяет время.']):say(['owl|Слежу, чтобы никто не унёс отсюда лишней секунды. Уже третий год обед в вагоне-ресторане остывает.']);
+ case 'cook':return mark(['fox|Один суп с минутной лапшой для часового на рынке. Несите ровно, а то расплещете вторник.']);
+ case 'lostcat':return say([f.kit?'cat|Ты говорил со мной в саду. Я до сих пор сытый.':'cat|Вчера нашёл здесь себя. Вернули под расписку.']);
+ case 'ticket':return say(['В ящике три билета. Один ещё тёплый. На двух других подпись: «для тех, у кого нечем платить».'],()=>decision(id,'Как поступить с билетами?',[
+ ['Взять только свой',['Из очереди выходят две маленькие тени. Одна приподнимает невидимую шляпу.'],'share'],
+ ['Сдать два за 60 бит',['Касса выдаёт мелочь. Две тени молча отходят от окошка.'],'sell']]));
+ case 'fare':return say([f.ticket==='share'?'fox|Смотри, те двое заняли нам места у окна!':'fox|Удивительно, почти все места у окна свободны.',f.stamp==='one'?'echo|Я больше не хочу ехать в кармане. Я выйду сама.':'echo|Два места рядом. Хорошо, что ты вписал меня тогда.']);
+ case 'feather':return mark(['owl|Перо. Сортировщик писем. Если по пути потеряете хоть одно слово, поднимите. Мы их тут из снега выковыриваем.','owl|Конверт без марки? Тут адрес стёрт. Подними антенну на крыше слева. В отделе возвратов справа сможем прочесть имя.','echo|Почему на каждой марке моё лицо?','owl|У нас всего одна фотография.']);
+ case 'sack':return say([f.tide==='fast'?'owl|Из порта пришло полморя. Угадаешь, что теперь внутри каждого конверта?':'owl|Из порта пришла целая пачка сухих писем. Живём!', 'owl|Дом, который ищешь, к северу отсюда.']);
+ case 'prints':return f.bucket?gift(id,['cat|Варежка! Теперь у меня есть пара. На передние лапы. На задних я пока постою.','Он протягивает тебе свой единственный шарф. Тот уже у тебя на шее.']):say(['cat|По следам вижу, в какой колодец упала варежка. Но коты по инструкции туда не лазят.']);
+ case 'bucket':return mark(['В ведре плывёт полосатая варежка. Отнеси её коту во Двор почтальонов.']);
+ case 'homeboy':if(!f.sort)return say(['five|Разберись с письмом в отделе возвратов. Я никуда не уйду. Обещаю хотя бы это.']);
+ return say(['Оператор №5 сидит на полу и зашнуровывает один ботинок. Уже в третий раз.','five|Это письмо я написал Мире, когда она выросла и уехала. В нём я извиняюсь за то, что всегда исправлял её ответы.','echo|Мира… Значит, я и есть твоя дочь?','five|Ты её голос на полях тетради. Я так боялся его потерять, что велел машине повторять этот день.','echo|Тогда… кому из нас письмо?'],()=>decision(id,'Кому отдать конверт?',[
+ ['Дать Эхо прочитать',['echo|«Мне жаль, что я не слушал».','Она читает ещё раз. На этот раз вслух и своим собственным голосом.','echo|Оставим его Мире. А меня зови Эхо. Мне нравится, что на это имя всегда кто-то отвечает.'],'echo'],
+ ['Сохранить для Миры',['Ты убираешь письмо в сухой карман.','echo|Ты прав. Это её письмо. Но однажды я тоже хочу получить своё.','Оператор перестаёт теребить шнурок. Находит чистый лист.'],'mira']]));
+ case 'deskboy':return say([f.homeboy==='echo'?'five|У меня теперь две адресатки. И совершенно одинаково плохой почерк.':'five|Уже испортил девять листов. На десятом просто напишу: «Здравствуй, Эхо».']);
+ case 'lune':return mark(['lune|Я Луна. Работаю ночами. Днём у меня другая сторона.','lune|У Архитектора было правило: на любой вопрос должен быть один ответ. Взгляни на портрет пассажиров. Сколько ты видишь?','На стекле три силуэта. Стоит моргнуть, и появляется четвёртый.','lune|Поверни зеркало слева. В планетарии над ним собери созвездие вагона. Я подожду в проявочной.']);
+ case 'shade':return mark(['witness|У тебя за ухом погасшая звезда. Дай-ка…','Свидетель снимает звезду. Её место возле Чёрного солнца.']);
+ case 'loststar':return f.shade?gift(id,['Звезда узнаёт старый дом. Над городом впервые загорается целое созвездие.','В нём легко узнать кота. Если убрать пару звёзд, получится второй.']):say(['В небе дырка размером со звезду. Свидетель у телескопа что-то заметил за твоим ухом.']);
+ case 'film':if(!f.orbit)return say(['lune|Нужен свет созвездия. Начни с зала слева от телескопа.']);
+ return say(['В кювете проступает фотография. Эхо, Оператор и ты. По стеклу растекается чёрная капля.','nul|сотри меня. я опять всё испорчу.','lune|Можно оставить весь негатив. Снимок будет темнее. Выбирай.'],()=>decision(id,'Как проявить снимок?',[
+ ['Оставить тень',['Ты опускаешь в раствор весь лист. Чёрная капля вытягивается в силуэт человека за пультом.','nul|это… я?'],'keep'],
+ ['Обрезать край',['Снимок становится ясным. Ровно три лица. В корзине для обрезков что-то тихо вздыхает.'],'cut']]));
+ case 'return':return mark(['echo|Пока тебя не было, я нашла расписание. Когда доезжаем до конца, задача начинается сначала. Каждый раз я забываю, что мы дружим.','echo|Я написала себе на рукаве: «У него красный шарф». Посмотри.','Поверх первой надписи ещё шестнадцать. На самой старой нарисованы вы вдвоём.','echo|Сходи на кухню слева. Я подожду у кассы. И пожалуйста, послушай запись в моей комнате справа.']);
+ case 'coat':return say([f.kit?'cat|Тебе удалось примирить двух котов. Думаю, с двумя ответами ты как-нибудь справишься.':'Кто-то мурлычет в рукаве пустого пальто.']);
+ case 'cup':return mark(['five|Я обещал Мире забрать её на станции. А сам здесь, сижу и пытаюсь исправить черновик семнадцатилетней давности.','five|Стоит вписать ответ, и всё повторится. А если порвать билет, у меня больше не будет её детского голоса.','me|Она ведь сейчас ждёт на станции?','five|Да. Взрослая. И уже, наверное, сердится.','Отец наконец завязывает второй ботинок.']);
+ case 'photo':if(mailCount()<5)return say(['В альбоме пять прорезей. Найдено писем: '+mailCount()+' из 5.','Подписи: Свалка памяти, Левый буй, Вагон-ресторан, Дом без номера, Планетарий.']);
+ return gift(id,['Вкладываешь пять писем в альбом. Края тетрадных листков складываются в линию рельсов.','В углу крошечная приписка: «Если никто не хочет быть ответом, можно спросить по-другому».','В билете появляется дополнительная строка.']);
+ case 'line':return say(['echo|Можешь ответить, оборвать рейс или дать кому-то ещё решить за себя.',f.photo&&f.witness&&peace()&&f.film==='keep'?'echo|А с альбомом и Оком мы сумеем изменить сам вопрос.':'echo|Говорят, можно переписать вопрос. Для этого нужны альбом, Око, целый снимок и все голоса.','echo|До конца ещё успеешь вернуться за письмами.']);
+ }
+}
+const revisit={echo:'echo|Сначала направо. Если потеряешься, нажми на карту. Там горит наш следующий огонёк.',kit:'cat|За обоих сыт. Спасибо.',nest:'cat|Ты меня не видел. А если видел, то я был в саду.',five:'five|Слушай, ответь, подожди. А потом спроси, кто ей звонит.',witness:'witness|У тебя теперь мой глаз. Постарайся смотреть им иногда по сторонам.',stamp:'Печать высохла. Дверь открыта.',mara:'mara|К площади наверх, оттуда к буям по бокам.',ship:'mara|Восемнадцатый этаж. Теперь точно запомню!',keyboat:'Кораблик уплыл.',tide:'В шлюзе осталось немного моря. Ровно на один глоток.',red:'fox|Держи билет подальше от времени. Оно дырявит всё подряд.',ticket:'Забытые билеты закончились.',watch:'owl|Эта минута была замечательной.',cook:'fox|Обед доставлен? Я уже готовлю завтрак.',feather:'owl|Письма умеют ждать лучше всех.',prints:'cat|Мне теперь тепло.',bucket:'Из колодца пахнет варежкой.',homeboy:'five|Эхо. Хорошее имя.',lune:'lune|Ищи меня в проявочной, за планетарием.',film:'Негатив высох. К телескопу ведёт лестница на север.',shade:'witness|Теперь за ухом чисто.',loststar:'Кот на небе подмигивает.',return:'echo|Увидимся у кассы.',cup:'five|Я готов. Не торопись.',photo:'В альбоме больше нет пустых страниц.'};
+const endings={
+ window:['Место у окна','echo',['Ты перечёркиваешь «Сколько осталось?» и пишешь: «Куда вы хотите поехать?»','Ответов оказывается четыре. Архитектор долго думает, а потом аккуратно ставит четыре запятые.','Мара выбирает море. Эхо — город, в котором ещё не слышали её имени. NULL садится у окна. У него зелёная фуражка.','Оператора на платформе встречает взрослая Мира. Она берёт его под руку. Ей совсем не хочется считать, сколько дней прошло.','Когда поезд трогается, ты замечаешь под сиденьем тетрадь. Кто-то нарисовал тебя. Подпись: «Мой первый вопрос, который сам выбрал, кем стать».']],
+ sunrise:['Конечная','five',['Ты разрываешь билет вдоль сгиба. Часы на платформе впервые показывают 03:02.','Мира машет с перрона. Оператор выходит, не дожидаясь объявления. Даже не оглядывается. Он уверен, что Эхо идёт за ним.','В пустом вагоне кто-то смеётся и чихает. На стекле остаются три слова: «Я выйду позже».','Наутро в каждом доме под городом начинает работать радио. Ведущая представляется просто: «Эхо».']],
+ loop:['Ещё один круг','nul',['Ты вписываешь «один». Проверка принимает ответ. Зелёная галочка мерцает на мокром стекле.','Поезд бесшумно даёт задний ход. Отец развязывает ботинок. Снежинки поднимаются к небу.','На пустом перроне девочка в восемнадцатый раз берёт карандаш. На этот раз она рисует на рукаве ещё и твои глаза.']],
+ blank:['Чистый лист','mask',['Ты забираешь фуражку. В расписании больше нет остановок, но стрелки работают.','На месте стёртых пассажиров лежат мелкие вещи. Шляпа. Обрывок билета. Чей-то тёплый завтрак.','Ты входишь в верхнее окно. Кто-то уже напечатал новую задачу. Пальцы сами тянутся к кнопке «Очистить».','На секунду в стекле отражается шарф. Ты оставляешь вопрос без ответа.']],
+ bridge:['Передача смены','mara',['Ты передаёшь билет Эхо. Она не рвёт его. Дыроколом пробивает четыре маленьких окна и вставляет в фонарь.','Теперь свет из башни указывает путь в обе стороны. Если сегодня не получилось уехать, можно попробовать завтра.','На платформе остаётся скамейка с табличкой «Для тех, кто передумал». Первым на неё садится машинист.']]
+};
+function finale(){
+ const f=flags(),opts=[['Порвать билет','sunrise'],['Вписать «один»','loop']];
+ if(flags().radio&&flags().signal==='all'&&S.spared.nul)opts.unshift(['Открыть запасной путь','air']);if(S.spared.nul)opts.unshift(['Передать билет Эхо','bridge']);else opts.unshift(['Занять место NULL','blank']);
+ if(f.photo&&f.witness&&peace()&&f.film==='keep')opts.unshift(['Переписать вопрос','window']);
+ ask('Что оставить в тетради?',opts.map(([s,id])=>[s,()=>{music('calm');say([...endings[id][2],f.ship&&'На открытке из порта Мара обнимает маму. На обеих одинаковые шапки.',f.watch&&'Рыжий пишет, что часовой теперь обедает каждый день.',f.homeboy==='mira'?'Письмо доходит до Миры. В ответ приходит фотография старой тетради.':'В почтовом ящике Эхо лежит новый конверт. Уже с её собственным именем.',count(S.dead)>0&&'В книге рейсов остаются пустые строки. Их столько, сколько голосов замолкло по дороге: '+count(S.dead)+'.'],()=>{meta.endings[id]=1;meta.last=id;write('meta',meta);mode='end';page=0;S.flags.ending=id;save()})}]))
+}
+const little={
+ g1:[['Последнюю букву на табло заклинило. Маленькая ошибка обеими лапами держится за провод.','echo|Не дёргай. Она думает, что её сотрут. Попробуй поговорить с ней.'],['Крошка забирается в карман со словами «там у вас запятая потерялась». В кармане становится чуточку светлее.','echo|Вот так у тебя появился карманный корректор.'],['В слове «выход» гаснет последняя буква. Ты всё равно узнаёшь дорогу.']],
+ b1:[['Над площадью раздаётся голос из рупора.','«ВНИМАНИЕ. Я не знаю, что сказать после слова „внимание“. ВНИМАНИЕ».','mara|Он до сих пор ждёт команды спасателей. Скажи, что мы пришли.'],['Бакен освобождает проход и сначала очень тихо, потом во всё горло объявляет: «МЫ ЗДЕСЬ!»','В море один за другим зажигаются огни.'],['Рупор катится по ступенькам. Все окна разом закрываются.']],
+ t1:[['Билетик пытается сам себя прокомпостировать. Каждый раз он отдёргивает уголок перед самым щелчком.','fox|Это его первая поездка. Я сказал, что не больно. У меня, правда, уголков нет.'],['Ты аккуратно загибаешь ему уголок. Вышло даже красивее.','Билетик пробирается в бюро находок, открывает тебе дверь и галантно кланяется.'],['Круглый обрывок прилип к рукаву. Бумажную пыль уносит сквозняк.']],
+ i1:[['Из приёмной щели машины торчит ворох писем с одинаковой подписью: «мне, когда я вырасту».','owl|Вот и думай, куда их отнести. В будущее у нас рейсов нет.'],['Машина с облегчением выдыхает. Целая метель детских конвертов опускается на крыльцо школы.'],['Письма рассыпаются. Некоторым из них ещё много лет предстоит добираться до дома.']],
+ o1:[['Каждый раз, когда ты моргаешь, из центра телескопа кто-то испуганно вскрикивает.','lune|Он слышит, как падают звёзды. Представь себе, сколько их падает за ночь.'],['Существо прижимается к стеклу и смотрит на звёзды. Когда одна падает, оно впервые успевает загадать желание.'],['Радиоастрономы так никогда и не узнают, что у звёзд был голос.']],
+ h1:[['Из рукава пальто выпадает билет. На нём твой почерк: «Если ты это читаешь, мы снова не успели».','echo|Семнадцать раз мы доходили сюда. Вот почему он такой потёртый.'],['Из всех прежних поездок уцелел один билет. Ты убираешь его поближе к сердцу.','Впервые за семнадцать лет с той стороны кухни кто-то открывает задвижку.'],['Ты стираешь последнее предупреждение. На кухне падает ложка. Дверь открыта.']]
+};
+function meet(e){
+ const scene=little[e.id];if(!scene||flags()['met_'+e.id])return fight(e.k,e.id);
+ flags()['met_'+e.id]=1;say(scene[0],()=>fight(e.k,e.id))
+}
+// Перед остановкой можно провести время с попутчиком или взглянуть на мир за окном.
+const journeys={
+ port:['echo|У тебя тоже ключ тикает? Можно я подержу его у уха?', 'Эхо открывает ладонь. В ней билет с сегодняшним числом. На обороте — рисунок девочки у моря.', 'Спросить про рисунок', ['echo|Это не я рисовала. Но я помню, что у меня тогда сломался синий карандаш.','Она прижимает билет к стеклу. За ним на мгновение появляется берег.','echo|Если я всего лишь голос, откуда я знаю, какой на вкус синий карандаш?'],['На станции «Берег» поезд не останавливается. Там, где должен быть берег, стоят на якоре пятиэтажные дома.','Из каждого окна свисает рыболовная леска. Кто-то поймал луну и никак не может втащить её в форточку.']],
+ rail:['mara|Я только до следующей. Хочу узнать, каково это — ехать, когда не надо грести.','Из сапога Мары выпрыгивает крохотная рыбка. Ты выпускаешь её в стакан с водой.', 'Придумать ей имя',['mara|Давай назовём её Среда. Тогда даже когда поезд опоздает на целую неделю, у нас будет ещё одна среда.','Вы молча заключаете торжественное соглашение никогда не заказывать здесь уху.'],['На дне моря проносятся вывески закрытых кафе. В одном из них кто-то всё ещё ждёт заказ.','Едва ты замечаешь официанта, вода заканчивается. За стеклом вместо рыб летят искры.']],
+ snow:['fox|А я всё-таки поступил на работу! Моя обязанность — объявлять пропущенные остановки.','Рыжий достаёт список. Самая первая называется «Когда папа был дома».','Прочитать вторую',['«Когда всё лето ещё впереди». Третья заштрихована.','fox|Ничего страшного. Её объявим в следующий раз. А то вдруг это чья-то любимая остановка.','Он на всякий случай складывает список исписанной стороной внутрь.'],['У пути стоит один столб. Каждый раз, когда ты моргаешь, на нём становится на одну афишу больше.','Последняя гласит: «Разыскивается пассажир в синем капюшоне. Ему забыли сказать спасибо».']],
+ star:['five|Ты не против, если я немного здесь посижу? В пустом вагоне мне всё время хочется проверить, кто ещё остался.','Отец крутит в руках карандаш. Короткий, синий, сломанный ровно посередине.','Дать ему билет',['Он долго прикидывает что-то в уме, а потом рисует на билете носатого кита.','five|Это у нас такая игра. Она рисует море, я рисую того, кому в нём жить.','Кит уходит под бумагу и выныривает на обороте.'],['Вдали проплывает дом. Ты видишь кухню, на столе — листок с задачей.','Девочка держит синий карандаш. Видимо, сейчас он сломается. Но тут она замечает тебя и машет рукой.']],
+ home:['nul|я давно хотел тебя спросить. ты боишься, когда поезд заходит в тоннель?','В стекле твоё отражение медленно качает головой. Ты ещё ничего не ответил.','Ответить честно',['me|Да. Потому что когда он выходит из тоннеля, я каждый раз пересчитываю всех сначала.','nul|тогда в этот раз давай вместе.','Вы считаете до трёх. Кто-то в самом конце вагона едва слышно говорит «четыре».'],['Впереди на секунду возникает зелёный глаз. В его зрачке — знакомое поле для ввода задачи.','Там мигает курсор. С каждым ударом колёс он становится всё ближе.','nul|если увидишь там меня, не нажимай сразу «решить». дай мне хоть минуточку.']]
+};
+let ride=null;
+function interlude(id,lines){
+ const [a,b,option,yes,no]=journeys[id],chapter=Rm().ch;ride={chapter,id,friend:a.split('|')[0],sky:cache(400,234,()=>{let R=rand(334+chapter),p=zones[Rm().z];sky(p,182,R);city(193,R,p[2],gold,1.4);grad(0,193,240,41,p[3],ink)})};
+ const finish=(picked,reply)=>{flags()['ride'+id]=picked;save();say(reply,()=>{ride=null;say(lines)})};
+ say([a,b],()=>ask('До станции одна минута',[[option,()=>finish('friend',yes)],['Посмотреть в окно',()=>finish('view',no)]]))
+}
+function cabin(){
+ const t=clock,p=zones[Rm().z];
+ cx.save();cx.scale(1.5,1.5);
+ grad(0,0,240,427,'#130f2c','#473051');cx.drawImage(ride.sky,0,0);
+ for(let i=0;i<30;i++){
+ let x=~~((i*73-t*22)%260+260)%260;
+ rect(x,125+7*(i%8),i%4+2,1,p[8]);if(i%3===1)pine(x,198,25+4*(i%10),ink,p[3],ride.id==='snow')
+ }
+ for(let i=0;i<2;i++){let x=~~(420-(i*210+t*65)%420)-70;rect(x,58,4,140,ink);rect(x-12,78,27,3,ink);wire(x,78,x+210,78,18,ink)}
+ rect(0,0,240,58,ink);for(let x of [0,223,72,163]){let w=x===0||x===223?17:5;rect(x,49,w,154,'#251e3c');rect(x,51,1,152,'#ac6184')}
+ for(let i=0;i<6;i++){let x=32+i*32;wire(x,56,x,73,0,ink,2);ring(x,77,4,gold)}
+ rect(0,50,240,4,'#573050');rect(0,194,240,42,'#362344');rect(0,194,240,4,'#ad6474');rect(0,194,240,1,gold);
+ for(let i=0;i<9;i++){let x=i*28;rect(x,205,27,24,'#793355');rect(x+1,205,25,2,'#c15573');rect(x+3,209,4,18,'#813d5e')}
+ rect(0,231,240,9,'#984461');rect(0,234,240,2,'#f67c7d');rect(0,240,240,32,ink);
+ let y=Math.round(Math.sin(t*6));hero(85,240+y,'s',false,2.6);
+ const pic=sprite(WHO[ride.friend][1]);draw(WHO[ride.friend][1],157-pic.width*1.25,238-pic.height*2.5-y,2.5,true);
+ for(let x of [14,225]){lantern(x,49);glow(x,50,44,gold,.38)}
+ cx.restore();mid('ГЛАВА '+roman[ride.chapter],17,mint,1.5);label(chapters[ride.chapter],180,43,white,2);
+}
+
+const fresh=()=>({v:2,room:'wake',x:7,y:10,dir:'n',hp:24,lv:1,bits:0,weapon:'stylus',armor:'headset',items:['packet','packet'],dead:{},spared:{},flags:{},seen:{},time:0});
+S=fresh();
+const maxhp=()=>20+S.lv*4,atk=()=>8+S.lv*2+ITEMS[S.weapon].atk,def=()=>ITEMS[S.armor].def+Math.floor(S.lv/4);
+const badge=n=>String(n).padStart(2,'0');
+const duration=n=>Math.floor(n/60)+' мин '+badge(Math.floor(n%60))+' с';
+let step=null,scene=null,arrive=null,joyDir=null,guard=0,guide=0;
+let memory={};
+function save(key='auto'){
+ let d={...S,when:Date.now()};write('meta',meta);
+ if(key==='auto'&&S.room!==record('checkpoint')?.room&&Rm().ents.some(e=>e.t==='save'))write('checkpoint',d);if(!write(key,d)){memory[key]=JSON.parse(JSON.stringify(d));flash('Память недоступна · до закрытия');return false}delete memory[key];return true
+}
+const record=k=>memory[k]?JSON.parse(JSON.stringify(memory[k])):read(k);
+function loadSlot(key){
+ const d=record(key);if(!d||!ROOMS[d.room]||![1,2].includes(d.v))return flash('Сохранение недоступно');
+ S={...fresh(),...d};if(S.v===1){
+  const seq=['wake','hall','cross','gate','beds','pond','door','stacks','desk','seals','stair','arena'];
+  let i=seq.indexOf(S.room);if(i<0)i={dump:2,nook:4,secret:8}[S.room]||0;
+  Object.assign(S,{v:2,x:7,y:10,dir:'n'});let f=flags();
+  if(i>0)f.echo='exit';if(i>1||S.dead.g1||S.spared.g1)f.g1=1;if(i>6)f.sw1=f.sw2=1;if(i>8)f.five=1;if(i>9)f.stamp='two';
+  seq.slice(0,i+1).forEach(j=>S.seen[j]=1);if(f.boss||f.ended){f.keeper=1;S.room='arena'}delete f.ended;
+  if(key==='auto'&&!read('legacy'))write('legacy',d);
+  if(!valid(Rm(),S.x,S.y)||entity(S.x,S.y)){[S.x,S.y]=spawn[Object.keys(Rm().ex)[0]]}
+ }
+ reset();if(flags().ending){mode='end';music('calm');return}
+ enter(S.room,S.x,S.y,true)
+}
+function stopMove(){autoPath=[];arrive=null;held={};joy=joyDir=drag=null}
+function reset(){D=B=Q=step=ride=null;stopMove();menus=[];ttl=0;guard=0}
+function start(){reset();const d=record('auto');if(d?.v===1&&!read('legacy'))write('legacy',d);S=fresh();meta.plays++;write('meta',meta);enter('wake',7,10)}
+function enter(id,x,y,reload=false){
+ stopMove();let first=!S.seen[id];if(flags().hatch||id.match(/^u[0-9]/))reveal();else {delete ROOMS.wake.ex.s;delete ROOMS.u0.ex.n}
+ S.room=id;S.x=x;S.y=y;S.seen[id]=1;step=null;mode='world';guard=.22;scene=null;
+ const r=Rm();music(zones[r.z][1]);
+ if(first&&r.ch===6)surprise(id);if(first&&r.ents.some(o=>o.t==='save'))S.hp=maxhp();
+ ttl=0;if(!reload)save();
+ const lines=first&&openings[id]?[...openings[id]]:[];
+ if(id==='wake'&&first)lines.push('echo|Кстати, под табличкой слева есть люк. Там иногда ловит радио.');if(id==='wake'&&first&&meta.last)lines.unshift(meta.last==='loop'?'nul|красный шарф. я узнал тебя. я тоже написал себе на рукаве.':'nul|не думал, что ты вернёшься. твоё место свободно.');
+ if(journeys[id]&&!flags()['ride'+id])return interlude(id,openings[id]);
+ if(lines.length)say(lines);else if(id==='zero'&&flags().nul)finale();
+}
+function say(lines,done){
+ let items=lines.filter(Boolean).flatMap(t=>{
+ const [name,...rest]=t.split('|'),who=rest.length?WHO[name]:null,s=rest.length?rest.join('|'):name;
+ const a=flow(s,303,16),pages=[];for(let i=0;i<a.length;i+=5)pages.push({who,lines:a.slice(i,i+5),len:a.slice(i,i+5).join('').length});return pages});
+ if(!items.length)return done?.();
+ D={items,i:0,n:0,done};stopMove()
+}
+function advance(skip=false){const d=D;if(!d)return;if(d.n<d.items[d.i].len){d.n=d.items[d.i].len;return}if(skip)return;SFX.move();if(++d.i<d.items.length)d.n=0;else{D=null;d.done?.()}}
+function menu(title,items,info='',sticky=false){stopMove();ttl=0;let m={title,items,i:0,info,sticky};menus.push(m);return m}
+function ask(title,opts){menu(title,opts.map(([t,fn])=>[t,()=>{menus.pop();fn()}]),'',true)}
+function back(){let m=menus.at(-1);if(m&&!m.sticky){menus.pop();if(track==='shop'&&!menus.length)music(zones[Rm().z][1]);SFX.move()}}
+function select(i){let m=menus.at(-1);if(!m)return;const option=m.items[i];if(!option)return;if(!option[1])return flash('Недоступно');m.i=i;SFX.ok();option[1]()}
+function menuKey(k){
+ let m=menus.at(-1);if(k==='ok')select(m.i);else if(k==='back'||k==='menu')back();else if(dirs[k]){
+  m.i=(m.i+('nw'.includes(k)?-1:1)+m.items.length)%m.items.length;SFX.move()}}
+function near(){let v=Rm().ents.filter(visible).map(e=>[e,Math.hypot(e.x-S.x,e.y-S.y)]).filter(([e,d])=>d<1.56);return v.sort((a,b)=>a[1]-b[1])[0]?.[0]}
+function interact(e=near()){
+ if(!e){flash('Подойди ближе или нажми на объект');return}
+ stopMove();SFX.ok();const f=flags();
+ if(e.t==="sub")return underground(e.id);switch(e.t){
+ case 'sign':if(S.room==='wake')return hatch();return say([e.msg]);
+ case 'save':S.hp=maxhp();SFX.save();save();return menu('Фонарь памяти',[['Продолжить',back],['Записать в слот',()=>slots(false)],['К другим фонарям',travel]],'Здоровье восстановлено');
+ case 'shop':music('shop');return trade();
+ case 'loot':if(typeof e.it==='number'){S.bits+=e.it;flash('+'+e.it+' бит')}else {if(S.items.length>=8)return flash('Сумка заполнена');S.items.push(e.it);flash(ITEMS[e.it].n)}f[e.id]=1;SFX.save();return save();
+ case 'frag':f[e.id]=1;SFX.save();save();return say(['Осколок цифры. В нём отражается небо чужого города. Собрано: '+['f1','f2','f3'].filter(a=>f[a]).length+' из 3.']);
+ case 'letter':f[e.id]=1;SFX.save();save();return say([...letters[e.id],'Писем в альбоме: '+mailCount()+' из 5. Перечитать их можно в журнале.']);
+ case 'foe':save();return meet(e);
+ default:return story(e)
+ }}
+function entity(x,y){return Rm().ents.find(e=>e.x===x&&e.y===y&&visible(e))}
+function depart(d){let r=Rm();if(!r.ex[d])return;
+ if(locked(r,d)){stopMove();flash(r.id==='desk'&&d==='e'?'Нужны три осколка цифры':goal()[2]);guard=.4;return}
+ S.dir=d;SFX.move();enter(r.ex[d],...spawn[opposite[d]])}
+function walk(d){
+ let [x,y]=dirs[d];x+=S.x;y+=S.y;S.dir=d;
+ if(!valid(Rm(),x,y))return;
+ if(x===0||x===14||y===3||y===16)return depart(d);
+ const o=entity(x,y);if(o){if(['foe','boss','letter','frag','loot'].includes(o.t))interact(o);return}
+ step={x,y,t:0,dur:held.back?.097:.154}
+}
+function findPath(tx,ty){
+ const q=[[S.x,S.y,[]]],seen=new Set();let best=[],dist=Infinity,who=entity(tx,ty);
+ for(let [x,y,path] of q){
+  if(Math.hypot(tx-x,ty-y)<dist){dist=Math.hypot(tx-x,ty-y);best=path}
+  if(dist===0||who&&dist<=1)break;
+  for(let [d,[a,b]] of Object.entries(dirs)){
+   const i=x+a,j=y+b,m=i+' '+j;
+   if(seen.has(m)||!valid(Rm(),i,j)||entity(i,j))continue;
+   if((i===0||i===14||j===3||j===16)&&(tx!==i||ty!==j))continue;
+   seen.add(m);q.push([i,j,[...path,d]])
+  }
+ }
+ return {best,who:dist<=1.5?who:null,dist}
+}
+function go(x,y){
+ if(step){step.target=[x,y];return}
+ const p=findPath(x,y);autoPath=p.best;arrive=p.who;if(!autoPath.length&&arrive)interact(arrive);else if(p.dist>1.5&&!autoPath.length)flash('Путь закрыт')
+}
+function tapWorld(x,y){
+ let a=x/1.5,b=(y-48)/1.5,r=Rm();
+ for(let d of Object.keys(r.ex)){let [u,v]=portals[d];if(Math.hypot(u*16+8-a,v*16+8-b)<24)return go(u,v)}
+ let target=r.ents.filter(visible).sort((e,f)=>Math.hypot(e.x*16+8-a,e.y*16+4-b)-Math.hypot(f.x*16+8-a,f.y*16+4-b))[0];
+ if(target&&Math.hypot(target.x*16+8-a,target.y*16+4-b)<(target.t==='boss'?27:18))return go(target.x,target.y);
+ go(clamp(a>>4,1,13),clamp(b>>4,4,15))
+}
+function update(dt){
+ guard-=dt;
+ if(step){step.t+=dt;if(step.t<step.dur)return;S.x=step.x;S.y=step.y;let p=step.target;step=null;if(p){go(...p);if(D||menus.length||mode!=='world')return}}
+ if(guard>0)return;
+ const dir=joyDir||Object.keys(dirs).find(k=>held[k]);
+ if(dir){autoPath=[];arrive=null;walk(dir)}else if(autoPath.length)walk(autoPath.shift());else if(arrive)interact(arrive)
+}
+function travel(){
+ const places=Object.values(ROOMS).filter(r=>S.seen[r.id]&&r.ents.some(e=>e.t==='save'));
+ menu('Фонари',places.map(r=>[r.name,()=>{menus=[];enter(r.id,7,10);SFX.save()}]),'Переход к посещённой станции')
+}
+function trade(){
+ const m=menu('Лавка Прокси',[]);
+ const refresh=()=>{m.items=['packet','cache','tea','cloak','probe'].map(k=>{let it=ITEMS[k];return [it.n+' · '+it.price,()=>{
+ if(S.bits<it.price)return flash('Не хватает бит');
+ if(it.heal){if(S.items.length>=8)return flash('Сумка заполнена');S.items.push(k)}
+ else {let slot=it.atk?'weapon':'armor';if(S[slot]===k||slot==='armor'&&S.armor==='eye')return flash('Уже есть снаряжение не хуже');S[slot]=k}
+ S.bits-=it.price;save();flash('Куплено');refresh()},it.d]});m.info='Баланс: '+S.bits+' бит'};refresh()
+}
+function slots(load){
+ let keys=['slot1','slot2','slot3'];if(load){keys.push('auto');if(read('checkpoint'))keys.push('checkpoint')};if(load&&read('legacy'))keys.push('legacy');
+ menu(load?'Загрузить':'Сохранить',keys.map((key,i)=>{let d=record(key);
+ const commit=()=>{if(load)return loadSlot(key);menus=[];if(save(key))flash('Запись сохранена')};
+ return [key==='checkpoint'?'У фонаря':key==='legacy'?'Прошлая версия':key==='auto'?'Автосохранение':'Слот '+(i+1),load&&!d?null:()=>!load&&d?ask('Заменить запись?',[['Отмена',()=>{}],['Да, записать',commit]]):commit,d?ROOMS[d.room]?.name+' · '+duration(d.time):'Пусто']}))
+}
+function settings(){
+ const m=menu('Настройки',[]),refresh=()=>{write('meta',meta);m.items=[
+ ['Звук · '+(sound?'вкл':'выкл'),()=>{sound=meta.sound=!sound;if(out)out.gain.value=sound?.5:0;refresh()}],
+ ['Текст · '+['','обычный','быстрый','сразу'][meta.speed],()=>{meta.speed=meta.speed%3+1;refresh()}],
+ ['Бой · '+(meta.easy?'щадящий':'обычный'),()=>{meta.easy=!meta.easy;refresh()},'Щадящий снижает урон и скорость'],
+ ['Навигация · '+(meta.blind?'выкл':'вкл'),()=>{meta.blind=!meta.blind;refresh()},'Золотые метки на пути к цели'],
+ ['Графика и экран',()=>GFX.show()],['Управление',()=>{say(['Нажми на место, предмет или стрелку выхода. Можно идти крестовиной, стрелками или WASD.','A, Z или Enter — действие. B или X — назад. Удерживай B для бега. Меню — C или Esc. Карта — M.','В бою двигай сердце пальцем или крестовиной. Действия сближают с противником. Золотое имя означает, что его можно отпустить.'])}]]};refresh()
+}
+function bag(inBattle=false){
+ if(!S.items.length)return flash('В сумке пусто');
+ menu('Сумка',S.items.map((k,i)=>[ITEMS[k].n,()=>{
+ if(S.hp>=maxhp())return flash('Здоровье уже полное');
+ S.hp=Math.min(maxhp(),S.hp+ITEMS[k].heal);S.items.splice(i,1);SFX.save();menus=[];
+ if(inBattle)battleLine(['Использовано: '+ITEMS[k].n+'. Здоровье '+S.hp+'/'+maxhp()+'.']);else{save();flash('Здоровье '+S.hp+'/'+maxhp())}
+ },ITEMS[k].d]),S.hp+' / '+maxhp()+' HP')
+}
+function journal(){
+ const f=flags();menu('Дневник',[
+ ['Сейчас',()=>say([goal()[2]+'. Место: '+ROOMS[goal()[1]].name+'.', 'Глава '+roman[Rm().ch]+'. '+chapters[Rm().ch]+'. Найдено ключей: '+['keeper','toll','snowy'].filter(k=>f[k]).length+' из 3.','Посещено мест: '+count(S.seen)+' из '+count(ROOMS)+'. Время: '+duration(S.time)+'.'])],
+ ['Поручения',()=>menu('Поручения',extra.map(([k,n,s])=>[(f[k]?'+ ':'')+n,()=>say([n+'. '+(f[k]?'Выполнено.':'Подсказка: '+s)])]))],
+ ['Письма · '+mailCount()+'/5',()=>menu('Черновики',Object.keys(letters).map((k,i)=>[f[k]?letters[k][0]:'Письмо '+(i+1),()=>say(f[k]?letters[k]:['Где искать: '+Object.values(ROOMS).find(r=>r.ents.some(e=>e.id===k)).name+'.'])]))],
+ ['Мои решения',()=>say([f.stamp==='one'?'Эхо ехала в кармане.':f.stamp&&'У Эхо был свой билет.',f.tide==='slow'?'Мы осушили порт вместе.':f.tide&&'Письма из порта унесло волной.',f.ticket==='share'?'Мы оставили билеты теням.':f.ticket&&'Лишние билеты проданы.',f.homeboy==='echo'?'Эхо прочитала письмо.':f.homeboy&&'Письмо осталось для Миры.',f.film==='keep'?'На снимке видна тень.':f.film&&'Тень осталась за кадром.','Мирных встреч: '+count(S.spared)+'. Стёрто: '+count(S.dead)+'.'])],
+ ['Снаряжение',()=>say([ITEMS[S.weapon].n+'. '+ITEMS[S.armor].n+'.','Атака: '+atk()+'. Защита: '+def()+'. Уровень: '+S.lv+'. Баланс: '+S.bits+' бит.'])]]);
+}
+function pause(){
+ menu('Пауза',[['Карта и фонари',mapOpen],['Дневник',journal],['Сумка · '+S.items.length+'/8',()=>bag()],['Сохранить',()=>slots(false)],['Загрузить',()=>slots(true)],['Настройки',settings],['В главное меню',()=>{save();title()}],...solo?[]:[['Вернуться на сайт',()=>{save();close()}]]],'Ур. '+S.lv+'   /   '+S.hp+' HP   /   '+S.bits+' бит')
+}
+function mapOpen(){const m=menu('Карта',[]);m.map=true;m.i=Rm().ch}
+function title(){reset();mode='title';music('title');let options=[];
+ const d=record('auto');if(d)options.push([d.flags?.ending?'Итоги рейса':'Продолжить',()=>loadSlot('auto')]);
+ options.push(['Новая игра',()=>d?ask('Начать сначала?',[['Назад',()=>{}],['Заменить автозапись',start]]):start()],['Загрузить',()=>slots(true)],['Настройки',settings]);
+ if(!solo)options.push(['На сайт',close]);menu('',options,'',true)
+}
+/* Четыре вида устройств, упрощаемые после неудачных попыток */
+const devices={
+ sw1:['Первое реле','seq','213','Сад отвечает тебе тремя огоньками. Над прудом загорается лампочка.'],
+ sw2:['Второе реле','lights','021','Вода в пруду идёт рябью. Северные ворота отзываются низким гулом.'],
+ bass:['Левый буй','seq','1324','Под водой загораются окна первых этажей.'],
+ treble:['Правый буй','lights','1386','Из порта уходит туман. На шлюзе видны две огромные ручки.'],
+ clock:['Циферблат','dial','0301','На часах 03:01. Из механизма выкатывается целая лишняя минута.'],
+ tracks:['Стрелки','lights','04813','Далеко впереди с лязгом сходятся рельсы. Кондуктор просыпается.'],
+ wind:['Радиомачта','seq','41332','Антенна ловит детский смех. Эхо пытается смеяться в унисон.'],
+ sort:['Сортировка','sort','24013','Адрес проступает сквозь бумагу. Дом без номера. В руки Оператору №5.'],
+ prism:['Зеркала','lights','62478','Ты поворачиваешь зеркало. Звёзды спускаются на пол планетария.'],
+ orbit:['Созвездие','seq','124314','Из точек складывается вагон. В последнем окне кто-то машет платком.'],
+ lightup:['Диафрагма','dial','3301','Свет проходит сквозь плёнку. Из-за увеличительного стекла на тебя смотришь ты.'],
+ song:['Голос Миры','seq','4132421','Из динамика: «Пап, если считать машиниста, то в вагоне всегда остаётся кто-то ещё. Может, спросим его?»'],
+ join:['Три ключа','lights','043582','Слух. Время. Имя. Ключи срастаются. На обороте крохотная надпись: «Для выхода из условия».']
+};
+function flip(i){for(let j=0;j<9;j++)if(Math.abs(i%3-j%3)+Math.abs((i/3|0)-(j/3|0))<=1)Q.v[j]^=1}
+function puzzle(id){
+ let [title,kind,code]=devices[id],attempt=Q?.tries||0;
+ stopMove();ttl=0;Q={id,title,kind,code,i:0,v:[],pos:0,t:0,tries:attempt,show:false,history:[]};
+ if(kind==='lights'){Q.v=Array(9).fill(1);for(let a of code)flip(+a)}
+ if(kind==='dial')Q.v=id==='clock'?[2,1,3,0]:[1,0,2,3];
+ if(kind==='seq')Q.pos=-1;
+}
+function qhint(){
+ if(Q.kind==='lights'){let a=new Set([...Q.code].map(Number));for(let i of Q.history)a.has(i)?a.delete(i):a.add(i);return [...a][0]}
+ if(Q.kind==='seq')return +Q.code[Q.pos]-1;
+ if(Q.kind==='sort')return +Q.code[Q.pos];
+ return Q.v.findIndex((v,i)=>v!=Q.code[i])
+}
+function solveQ(){
+ const id=Q.id;Q=null;SFX.save();flags()[id]=1;S.bits+=12;save();say([devices[id][3],['sw1','sw2'].includes(id)&&flags().sw1&&flags().sw2&&'Работают оба реле. Ворота в Архив открыты.',id==='song'&&'echo|Я всегда думала, что говорю следом за кем-то. А это ведь мой собственный голос.'])
+}
+function qkey(k){
+ if(k==='back'||k==='menu'){Q=null;return}let q=Q,n=q.kind==='lights'?9:q.kind==='sort'?5:4;
+ if(k!=='ok'){let d=q.kind==='lights'?3:q.kind==='seq'?2:1;q.i=(q.i+({n:-d,s:d,w:-1,e:1}[k]||0)+n)%n;return}
+ let i=q.i,done=false;
+ if(q.kind==='seq'||q.kind==='sort'){
+ if(q.pos<0)return;
+ if(q.kind==='sort'&&q.history.includes(i))return;
+ if(i!==qhint()){q.tries++;q.pos=q.kind==='seq'?-1:0;q.history=[];q.t=0;SFX.hurt();flash('Попробуй ещё раз');return}
+ tone(280+i*87,.14,'triangle',.18);q.history.push(i);done=++q.pos===q.code.length;
+ }else if(q.kind==='lights'){SFX.move();flip(i);q.history.push(i);done=q.v.every(Boolean)}
+ else{q.v[i]=(q.v[i]+1)%4;SFX.move();done=q.v.join('')===q.code}
+ if(done)solveQ()
+}
+function tickQ(dt){let q=Q;if(q.pos===-1){let b=Math.floor(q.t/.64);q.t+=dt;let a=Math.floor(q.t/.64);if(a>b&&a<=q.code.length)tone(280+(q.code[a-1]-1)*87,.28,'triangle',.19);if(a>q.code.length)q.pos=0}}
+function drawQ(){
+ let q=Q,s=q.kind;rect(0,0,360,640,'#070918ce');frameBox(11,70,338,498,mint);
+ mid(q.title,98,mint);let msg={seq:q.pos<0?'Запомни вспышки и повтори их по порядку.':'Повтори сигнал. Нажимай на огни по порядку.',sort:'Отправь письма от самого раннего к самому позднему.',lights:'Зажги все узлы. Нажатие меняет сам узел и его соседей по вертикали и горизонтали.',dial:['clock','u9'].includes(q.id)?'Три часа и одна минута. Установи время. Каждая цифра меняется от 0 до 3.':'Введи номер проекта. Каждая цифра меняется от 0 до 3.'}[s];
+ flow(msg,288,15).forEach((l,i)=>font(l,180,146+i*19,white,15,'center'));
+ let n=s==='lights'?9:s==='sort'?5:4,cols=s==='seq'?2:s==='lights'?3:n,sz=s==='seq'?94:s==='lights'?70:s==='sort'?54:65,cur=q.pos<0&&q.t%.64<.44?+q.code[Math.floor(q.t/.64)-1]-1:-1;
+ for(let i=0;i<n;i++){
+ let x=180-cols*sz/2+i%cols*sz+4,y=320-Math.ceil(n/cols)*sz/2+(i/cols|0)*sz+4,w=sz-8,c=x+w/2,v=y+w/2,on=s==='seq'?cur===i:s==='lights'?q.v[i]:q.history.includes(i),hint=q.show&&qhint()===i;
+ frameBox(x,y,w,w,hint?gold:q.i===i?white:line,on?mint:'#1d2443');
+ if(s==='lights'){diamond(c,v,10,on?ink:dim);if(!on)diamond(c,v,7,ink)}
+ else label(s==='dial'?''+q.v[i]:s==='sort'?['08','13','03','17','05'][i]:''+(i+1),c,v-10,on?ink:hint?gold:white,3);
+ if(hint)arrow(c,y+7,'s',gold);
+ area(x-4,y-4,sz,sz,()=>{q.i=i;qkey('ok')})
+ }
+ let sub=s==='seq'?(q.pos<0?'Слушай…':'Твой ход  '+q.pos+' / '+q.code.length):s==='lights'?'Узлы  '+q.v.filter(Boolean).length+' / 9':s==='sort'?'Письма  '+q.pos+' / 5':'Нажми на цифру';
+ font(sub,180,449,mint,16,'center');
+ [['Назад',()=>qkey('back')],['Сброс',()=>puzzle(q.id)],[q.show?'Скрыть':'Подсказка',()=>{q.show=!q.show}]].forEach(([t,fn],i)=>{frameBox(22+i*106,486,101,48,line,'#181e37');font(t,72+i*106,510,i===2?gold:white,15,'center');area(22+i*106,486,101,48,fn)});
+ note('H — подсказка    /    R — сброс',180,596)
+}
+
+/* Друзья, противники и рисунки их атак */
+const bosses={
+ keeper:['Цикада','keeper','wave walls stars beam','Вслушаться|Ответить|Помолчать|Спросить о звоне','Сквозь стрекот пробивается тонкий звон.|Ты стучишь в ответ. Башня гудит, как струна.|Цикада прислушивается к твоей паузе. Впервые она слышит ответ из глубины.|Это Звонарь. Я думала, что он навсегда уснул.'],
+ toll:['Звонарь глубин','bell','bubbles rain ring walls','Коснуться бронзы|Набрать воздуха|Выдохнуть|Ударить ладонью','Кто-то с той стороны тоже приложил ладонь.|Вы оба надуваете щёки. В таком виде Звонарь похож на чайник.|Пузырьки щекочут язык колокола. Он смеётся.|Удар получается совсем тихим. На дне просыпается город.'],
+ driver:['Кондуктор','tram','rails beam aimed walls','Показать билет|Уступить место|Спросить про отпуск|Назвать станцию|Пробить билет','Дата вчерашняя. Но запах краски совсем свежий.|Кондуктор впервые садится в собственном вагоне.|Отпуск? Это станция такая? Как до неё добраться?|Ты пишешь на стекле «Отпуск». Вагон медленно тормозит.|Проверка завершена. Можно я теперь тоже посижу у окна?'],
+ snowy:['Полярная','owl','snow ring stars wave','Собрать буквы|Сложить конверт|Подписать|Согреть|Отдать письмо','На снегу ещё можно разобрать несколько тёплых слов.|Ты загибаешь углы. Из конверта торчат две совиные кисточки.|«Полярной. Лично в крылья».|Ты дышишь на бумагу. Чернила становятся синими.|Мне? Первое письмо за все эти зимы!'],
+ twin:['Близнец','mask','mirror beam rain stars','Повторить жест|Опустить руки|Моргнуть|Поменяться|Отойти в сторону','Вы одинаково чешете за ухом. За разными ушами.|Он опускает только одну руку. Вторая продолжает махать.|Отражение опаздывает на полсекунды. Ты его ждёшь.|Теперь ты повторяешь за ним. Он осторожно улыбается.|Отражение остаётся в раме. Наконец-то само по себе.'],
+ nul:['NULL','nul','void rails mirror beam stars ring','Назвать по имени|Снять фуражку|Открыть окно|Взять штурвал|Сесть рядом|Спросить куда','Ноль. Я думал, меня зовут «никто».|Под фуражкой растрёпанные волосы. Он выглядит очень юным.|Снаружи пахнет морем. На секунду перестают стучать колёса.|Он разжимает пальцы. На ладонях две вмятины от рукоятей.|Тебе не страшно со мной? За окном уже давно нет рельсов.|На этот раз пауза длится дольше. Ты не торопишь его.']
+};
+Object.entries(bosses).forEach(([k,[n,spr,p,a,r]],i)=>{FOES[k]={n,spr,boss:true,hp:85+i*24,atk:4+i*.65|0,bits:58+i*9,pat:p.split(' '),steps:a.split('|'),lines:r.split('|'),need:a.split('|').length}});
+const newcomers={
+ bell:['Малый бакен','ring','Ищет ноту, которую уронил в море.','Подпеть','Бакен звучит на полтона выше.','Покачаться'],
+ ray:['Скат-письмо','bubbles','Волнуется, что промокнет адрес.','Заклеить края','Письмо теперь не боится воды.','Прочесть адрес'],
+ tram:['Билетик','rails','Его ни разу не прокатили.','Взять с собой','Билетик садится на плечо.','Показать город'],
+ post:['Сортировщик','snow','Перепутал отправителя и получателя.','Поменять марки','Два письма возвращаются домой.','Взвесить посылку'],
+ ear:['Шум созвездий','stars','Он просто хочет спать.','Погасить звезду','Где-то на краю вселенной зевают.','Шепнуть сказку'],
+ mask:['Личина','mirror','Не узнаёт своё лицо.','Дать зеркало','Под маской обнаружилась ещё одна.','Улыбнуться']
+};
+Object.entries(newcomers).forEach(([k,[n,p,check,a,r,b]],i)=>FOES[k]={n,spr:k,check,hp:47+i*5,atk:5+i*.5|0,bits:29+i*3,need:3,pat:[p,'wave'],acts:{[a]:[2,r],[b]:[1,'Кажется, вам становится легче понимать друг друга.']}});
+const bx={x:34,y:216,w:292,h:218},patterns={rain:'Дождь',wave:'Прибой',walls:'Проход',lasers:'Вспышки',beam:'Вспышки',void:'Погоня',aimed:'Прицел',mirror:'Отражение',bubbles:'Пузырьки',rails:'Рельсы',snow:'Метель',ring:'Кольца',stars:'Звездопад',bounce:'Рикошет'};
+function fight(k,id){
+ const f=FOES[k];mode='battle';stopMove();B={k,f,id,hp:f.hp,trust:0,turn:0,i:1,state:'menu',t:0,inv:0,shake:0,first:true,balls:[],msg:f.boss?'У каждого есть свой ритм. Попробуй услышать его.':f.check};
+ ttl=0;if(id==='g1')B.msg='Можно договориться. Выбери «Диалог», затем действие. Или испытай свой удар.';
+ if(f.boss&&({driver:flags().ticket==='share',toll:flags().tide==='slow',snowy:flags().homeboy==='echo',twin:flags().film==='keep',nul:flags().stamp==='two'})[k]){B.trust=1;B.msg='Твой выбор запомнили. Первый шаг к примирению уже сделан.'}
+ music(k==='nul'?'nul':f.boss?'keeper':'battle');SFX.enc()
+}
+const ready=()=>B.trust>=B.f.need;
+function battleLine(lines,turn=true){
+ B.state='text';say(lines,()=>{
+ if(!turn||ready()){B.state='menu';if(ready()){B.i=3;B.msg='Теперь можно выбрать «Пощада».'}return}
+ if(B.hp<=0)return victory(true);
+ enemy()
+ })}
+function action(i){
+ let b=B,f=b.f;if(b.state!=='menu')return;b.i=i;
+ if(i===0){b.state='aim';b.t=0;b.aim=0;return}
+ if(i===2)return bag(true);
+ if(i===3){if(ready())return victory(false);
+ return menu('Пощада',[['Как примириться?',()=>{menus=[];battleLine([f.boss?'Посмотри на подсказку в «Диалоге». Сейчас: '+f.steps[b.trust]+'.':'Выбирай добрые действия в диалоге. Когда имя станет золотым, нажми «Пощада».'],false)}],...f.boss?[]:[['Убежать',()=>{menus=[];B=null;mode='world';music(zones[Rm().z][1]);guard=.4;stopMove()}]]])}
+ if(f.boss){
+ if(ready())return flash('Уже можно отпустить');
+ const from=clamp(b.trust-1,0,f.need-3),choices=f.steps.slice(from,from+3);for(let j=0;j<(b.turn+1)%3;j++)choices.push(choices.shift());
+ menu('Диалог',choices.map(s=>[s,()=>{menus=[];if(s!==f.steps[b.trust])return battleLine(['Сейчас этот жест непонятен. Попробуй: '+f.steps[b.trust]+'.']);
+ const response=f.lines[b.trust++];SFX.spare();battleLine([response])}]),'Прислушайся · '+f.steps[b.trust]);
+ }else menu('Диалог',Object.entries(f.acts).map(([s,[v,t]])=>[s,()=>{menus=[];b.trust=clamp(b.trust+v,0,f.need);if(v>0)SFX.spare();battleLine([t])}]),'Доверие · '+b.trust+' / '+f.need)
+}
+function strike(){
+ const b=B;if(!b||b.state!=='aim')return;
+ const hit=1-2*Math.abs(.5-b.aim),damage=Math.round(atk()*(.4+hit*1.65));
+ b.hp=Math.max(0,b.hp-damage);b.trust=0;b.shake=.25;SFX.slash();battleLine([damage?'Урон: '+damage+'.':'Мимо.'])
+}
+function victory(kill){
+ const {k,id,f}=B;B=null;mode='world';stopMove();S[kill?'dead':'spared'][id]=1;
+ if(kill)SFX.dust();else SFX.spare();
+ S.bits+=f.bits;S.lv=1+Object.keys(S.dead).concat(Object.keys(S.spared)).filter(k=>bosses[k]).length+Math.floor((count(S.dead)+count(S.spared))/5);
+ S.hp=Math.min(maxhp(),S.hp+(f.boss?maxhp():5));
+ flags()[id]=1;
+ music(zones[Rm().z][1]);save();
+ if(k==='loom')return resolveLoom(kill);const out=f.boss?(kill?[darkEnd[k]]:outcomes[k]):little[id]?little[id][kill?2:1]:[kill?'На полу мерцает горстка пикселей.':'Вы расходитесь друзьями.'];
+ say([...out,(k!=='nul')&&('+'+f.bits+' бит. '+(f.boss?'Здоровье восстановлено.':'Здоровье +5.'))],k==='nul'?finale:undefined);
+}
+function die(){meta.deaths++;write('meta',meta);mode='over';stopMove();music('dust');
+ menu('Сигнал потерян',[['Ещё раз',()=>{S.hp=maxhp();fight(B.k,B.id);menus=[]}],['Передохнуть',()=>{S.hp=maxhp();B=null;menus=[];mode='world';music(zones[Rm().z][1])}],['Настройки',settings],['В главное меню',title]],'Эхо держит для тебя место',true)}
+function enemy(){
+ let b=B;b.state='dodge';b.t=0;b.next=.25;b.balls=[];b.x=180;b.y=337;b.inv=0;b.pattern=b.f.pat[b.turn++%b.f.pat.length];
+ b.dur=b.f.boss?5.6:3.9;stopMove();
+ const friend=guards[Rm().ch]?.[1];
+ if(b.f.boss&&S.spared[friend]&&b.turn===2){b.aid=true;b.aidText=['Крошка','Бакен','Билетик','Почтальон','Звезда','Билетик'][Rm().ch];SFX.spare()}
+ else b.aid=false
+}
+function emit(){
+ let b=B,p=b.pattern,t=b.t,a=(x,y,vx,vy,more={})=>b.balls.push({x,y,vx,vy,r:5,t:0,c:white,...more}),r=Math.random,l=r()<.5;
+ b.next=t+.42;
+ if(p==='walls'||p==='rails'){
+ let hole=64+Math.round(r()*181);
+ for(let x=39;x<327;x+=13)if(Math.abs(x-hole)>41)a(x,l?209:441,0,l?87:-87,{c:gold,r:6});b.next=t+1.62
+ }else if(p==='beam'||p==='lasers'){
+ a(l?b.x:180,l?325:b.y,0,0,{v:l,laser:true});b.next=t+.77
+ }else if(p==='ring'||p==='stars'){
+ const ang=r()*6.28;for(let i=0;i<16;i++){let v=i*.393+ang;a(l?70:290,209,Math.cos(v)*97,Math.sin(v)*97,{c:p==='ring'?mint:gold,star:true})}b.next=t+1.1
+ }else if(p==='void'||p==='aimed'){
+ let x=l?28:332,y=218+r()*214,m=140/(Math.hypot(b.x-x,b.y-y)||1);a(x,y,m*(b.x-x),m*(b.y-y),{r:6,c:lav,home:p==='void'});b.next=t+.5
+ }else if(p==='mirror'){
+ let x=44+r()*118;a(x,208,18,107,{c:mint});a(360-x,208,-18,107,{c:pink})
+ }else if(p==='bounce'){a(54+r()*248,224,l?75:-75,97,{bounce:true,c:mint,r:7});b.next=t+.77}
+ else if(p==='wave'){a(l?28:332,240+165*r(),l?115:-115,0,{wave:1,c:mint});b.next=t+.36}
+ else if(p==='bubbles'){a(40+275*r(),441,0,-83,{wave:2,c:mint,r:8});b.next=t+.31}
+ else{a(42+275*r(),209,0,100,{star:p==='snow',wave:p==='snow'?2:0});b.next=t+.28}
+}
+function tickBattle(dt){
+ let b=B;b.t+=dt;b.shake=Math.max(0,b.shake-dt);
+ if(b.state==='aim'){b.aim=b.t/(meta.easy?1.9:1.32);if(b.aim>=1){b.aim=1;strike()}return}
+ if(b.state!=='dodge')return;
+ b.inv-=dt;
+ let vx=(held.e?1:0)-(held.w?1:0)+(joy?.x||0),vy=(held.s?1:0)-(held.n?1:0)+(joy?.y||0),s=dt*(held.back?89:173)/Math.max(1,Math.hypot(vx,vy));
+ b.x=clamp(b.x+vx*s+(drag?.dx||0),43,317);b.y=clamp(b.y+vy*s+(drag?.dy||0),225,425);if(drag)drag.dx=drag.dy=0;
+ if(b.t>b.next&&b.t<b.dur-.94)emit();
+ for(let i=b.balls.length-1;i>=0;i--){
+ let o=b.balls[i],d=dt*(meta.easy?.72:1);o.t+=d;let hit=false;
+ if(o.laser){if(o.t>1){b.balls.splice(i,1);continue}hit=o.t>.67&&Math.abs(o.v?b.x-o.x:b.y-o.y)<12}
+ else{
+ if(o.home){o.vx+=(b.x-o.x)*d*.28;o.vy+=(b.y-o.y)*d*.28}
+ o.x+=d*(o.vx+(o.wave===2?55*Math.cos(o.t*3):0));o.y+=d*(o.vy+(o.wave===1?98*Math.cos(o.t*4):0));
+ if(o.bounce){if(o.x<=40||o.x>=320)o.vx*=-1;if(o.y<=222||o.y>=428)o.vy*=-1}
+ if(o.x<18||o.x>342||o.y<196||o.y>457){b.balls.splice(i,1);continue}
+ hit=Math.hypot(o.x-b.x,o.y-b.y)<o.r+5
+ }
+ if(hit&&b.inv<=0){if(b.aid){b.aid=false;b.inv=1.3;SFX.spare();flash(b.aidText+' прикрывает тебя!');continue}let dmg=Math.max(1,Math.round((b.f.atk-def()*.6)*(meta.easy?.45:1)));
+ S.hp=Math.max(0,S.hp-dmg);b.inv=1.2;b.shake=.18;SFX.hurt();if(!S.hp)return die()}
+ }
+ if(b.t>=b.dur){b.state='menu';stopMove();b.balls=[];b.msg=b.f.boss?['На стекле проступает иней.','На полпути к тебе шаги замирают.','Осталось только решиться.'][b.turn%3]:b.f.check}
+}
+function bar(x,y,w,h,t,c){rect(x,y,w,h,'#34253f');rect(x,y,w*clamp(t,0,1),h,c)}
+function drawBattle(){
+ const b=B,f=b.f,p=zones[Rm().z],t=clock,c=ready()?gold:p[8];
+ grad(0,0,360,450,p[2],p[3]);rect(0,450,360,190,ink);
+ for(let i=0;i<62*GFX.count;i++){let x=(i*151)%360,y=(i*73+t*13)%220;rect(x,y,2,2,i%2?p[8]:'#ffffff77')}
+ cx.save();if(b.shake>0)cx.translate(Math.sin(t*92)*3,1);
+ glow(180,125,106,p[8],.23);if(f.boss){
+ for(let i=0;i<44;i++){let a=t*.33+i/44*Math.PI*2;diamond(~~(180+Math.cos(a)*110),~~(127+Math.sin(a)*64),i%2?2:3,c)}
+ }
+ portrait(b,t);cx.restore();
+ frameBox(9,7,342,45,line);label(f.n,20,16,c,2,'left',205);
+ bar(20,37,155,5,b.hp/f.hp,pink);font('Доверие',246,23,mint,12,'center');
+ for(let i=0;i<f.need;i++)diamond(214+i*14,38,5,i<b.trust?gold:line);
+ font('Ур. '+S.lv,313,28,dim,12,'center');
+ if(b.state==='dodge'){
+ frameBox(30,212,300,226,white);cx.save();cx.beginPath();cx.rect(34,216,292,218);cx.clip();
+ for(let i=0;i<15;i++){rect(34+i*23,216,1,218,'#171932');rect(34,216+i*23,292,1,'#171932')}
+ for(const o of b.balls){if(o.laser){let w=o.t>.67?15:2,a=o.t>.67?pink:gold;rect(o.v?o.x-w/2:34,o.v?216:o.y-w/2,o.v?w:292,o.v?218:w,a)}
+ else if(o.star)star(o.x,o.y,o.c,6);else{disk(o.x,o.y,o.r,o.c);if(o.wave===2)disk(o.x,o.y,5,'#183659')}}
+ if(b.aid)ring(b.x,b.y,16,mint);if(b.inv<=0||Math.floor(t*10)%2){glow(b.x,b.y,22,pink);heart(b.x,b.y,2)}
+ cx.restore();bar(34,440,292,3,1-b.t/b.dur,gold);controls(true)
+ }else if(b.state==='aim'){
+ frameBox(13,232,334,175,white);mid('Поймай центр',253,gold);
+ for(let i=-8;i<=8;i++)rect(176+i*17,304-Math.abs(i)*2,8,22+Math.abs(i)*4,i===0?gold:Math.abs(i)<4?mint:pink);
+ rect(31+b.aim*296,275,5,80,white);note('Коснись экрана или нажми A',180,376);area(0,0,360,640,strike)
+ }else{
+ frameBox(14,218,332,180,p[7]);text('РЕПЛИКА  /  '+badge(b.turn+1),30,234,mint,1.5);
+ flow(b.msg,298,17).slice(0,5).forEach((l,i)=>font(l,30,271+i*22,white,17));
+ if(!ready())note('Доверие '+b.trust+' из '+f.need+'   ·   Следом: '+patterns[f.pat[b.turn%f.pat.length]],180,377);
+ ['Удар','Диалог','Вещи','Пощада'].forEach((str,i)=>{let x=12+(i%2)*173,y=492+(i>>1)*67,co=[pink,mint,lav,gold][i],sel=i===b.i;frameBox(x,y,163,56,sel?co:line,sel?co:'#131934');label(str,x+81,y+21,sel?ink:co,2);area(x,y,163,56,()=>action(i))})
+ }
+ heart(27,462);bar(44,458,113,9,S.hp/maxhp(),pink);font(S.hp+' / '+maxhp(),169,463,white,14);font(b.state==='dodge'?patterns[b.pattern]:'HP '+b.hp+' / '+f.hp,341,463,dim,13,'right')
+}
+// Отдельные силуэты и движения шести хранителей
+function portrait(b,t){
+ const f=b.f,s=sprite(f.spr),z=Math.min(f.boss?7:6,Math.floor(108/s.height));
+ const x=180,y=126+Math.round(3*Math.sin(t*3)),p=zones[Rm().z],u=p[8];
+ if(!f.boss){draw(f.spr,x-s.width*z/2,y-s.height*z/2,z);return}
+ cx.save();cx.translate(x,y);cx.scale(2,2);
+ const tense=b.hp<f.hp*.45;
+ if(b.k==='nul'){
+   for(let j=0;j<12;j++){let a=t*.64+j*.524,X=Math.round(60*Math.cos(a)),Y=Math.round(27*Math.sin(a));text(j%2?'1':'0',X,Y,j%3?lav:pink,1,'center')}
+   for(let j=0;j<17;j++){let dx=Math.round(Math.sin(j*.5+t*4)*3);rect(dx-9-j,3+j,18+2*j,2,'#35124e');rect(dx-11-j,3+j,3,2,lav);rect(dx+9+j,3+j,3,2,lav)}
+   eye(0,-14,24,t);rect(-13,-22,27,3,ink);rect(-10,-25,21,3,'#238773');rect(-9,-26,19,1,mint);diamond(0,-23,2,gold);
+   for(let i=0;i<6;i++){let a=Math.round(i*11+t*3)%15;rect((i%2?-32:18)+a,-7+a,13,1,'#fafaff88')}
+   diamond(0,10,6,gold);diamond(0,10,4,ink);diamond(0,10,2,tense?pink:mint)
+ }else{
+ for(let side of [-1,1]){
+  cx.save();cx.scale(side,1);
+  if(b.k==='keeper'||b.k==='snowy'){
+   let ice=b.k==='snowy',c=ice?'#667fd0':'#1b837a',edge=ice?'#e3efff':mint;
+   const flap=Math.round(Math.sin(t*(tense?8:4))*5);
+   for(let i=4;i>=0;i--){let ex=47-i*5,ey=-21+i*9+flap;
+    wire(5,0,ex,ey,6,p[2],5);wire(5,0,ex,ey,5,c,4);wire(6,0,ex,ey,3,edge,2);
+    diamond(ex+1,ey,4,edge);diamond(ex+1,ey,2,ice?'#b0cafa':'#226e81')
+   }
+   wire(3,-10,15,-26,1,gold);diamond(15,-26,2,white)
+  }else if(b.k==='toll'){
+   for(let j=0;j<6;j++){let X=j*5+16,Y=~~(14*Math.sin(j*.51+t*2));ring(X,Y,5,mint);rect(X-2,Y-3,2,1,white)}
+   wire(3,-20,52,-26,5,gold,2);for(let j=0;j<4;j++)lantern(25+j*6,-16+j*4)
+  }else if(b.k==='driver'){
+   wire(11,-8,32,12,6,'#802244',5);wire(11,-8,32,12,4,gold,2);disk(32,11,6,ink);disk(32,11,4,gold);
+   for(let j=0;j<3;j++){let v=(t*6+j*7)%22|0;disk(21+(v>>1),2-v,2+(v>>2),'#ffe5ca66')}
+   rect(15,-17,5,16,ink);rect(16,-19,4,4,pink);
+  }else{
+   for(let i=0;i<5;i++){let X=i*6+20,Y=~~(12*Math.cos(t*2+i));diamond(X,Y,6,p[4]);diamond(X,Y,4,p[2]);diamond(X,Y,2,side===1?pink:mint);wire(9,0,X,Y,9,p[7])}
+  }
+  cx.restore()
+ }
+ draw(f.spr,-s.width*z/4,-s.height*z/4,z/2);
+ if(b.k==='keeper'){diamond(0,-6,6,ink);diamond(0,-6,4,tense?pink:gold);diamond(0,-6,2,white)}
+ if(b.k==='driver'||b.k==='snowy'){rect(-12,-22,24,4,ink);rect(-10,-24,20,4,p[4]);diamond(0,-22,3,gold)}
+ }
+ cx.restore()
+}
+
+function controls(battle=false){
+ grad(0,480,360,160,'#171935','#090c1c');
+ rect(0,480,360,1,'#45456a');
+ let e=near();
+ if(!battle){
+ const g=goal(),r=Rm(),d=toward(r.id,g[1]);
+ if(e){let verb=({save:'Отдохнуть',sign:'Прочесть',shop:'Торговать',letter:'Прочесть письмо',loot:'Открыть сундук',frag:'Взять осколок',npc:'Говорить',boss:'Встретиться',foe:'Подойти',story:'Изучить'})[e.t];
+ font('A   /   '+verb,180,497,mint,15,'center')}
+ else if(!meta.blind){font(g[2],180,497,gold,14,'center');if(d)arrow(24,497,d,gold)}
+ else font('Глава '+roman[r.ch]+'   /   '+chapters[r.ch],180,497,dim,14,'center')
+ }else note('Веди пальцем по полю или используй крестовину',180,496);
+ const x=83,y=563;cx.save();cx.translate(x,y);cx.scale(GFX.v.pad/100,GFX.v.pad/100);cx.translate(-x,-y);
+ disk(x,y,57,'#222442');disk(x,y,55,'#0c1025');
+ for(let i=0;i<4;i++){let d='nesw'[i],on=held[d]||joyDir===d;
+ cx.save();cx.translate(x,y);cx.rotate(i*Math.PI/2);
+ frameBox(-18,-52,36,38,on?mint:'#61668f',on?'#205665':'#252948');arrow(0,-34,'n',on?mint:white,3);cx.restore()}
+ disk(x,y,20,'#0b1126');disk(x,y,16,'#383c60');diamond(x,y,7,mint);
+ cx.restore();if(!battle){frameBox(152,545,53,45,line,'#222643');for(let i=0;i<3;i++){let h=i===1?3:0;rect(167+i*8,558+h,6,15,i===1?mint:'#84b4dc')}area(148,537,63,62,mapOpen);note('Карта',179,604)}
+ for(let [xx,yy,r,t,k,col] of [[243,580,24,'B','back',lav],[309,552,33,'A','ok',mint]]){
+ if(battle&&k==='ok')continue;
+ disk(xx,yy+3,r+2,ink);disk(xx,yy,r,col);disk(xx,yy,r-2,'#131933');disk(xx,yy,r-6,held[k]?col:k==='ok'?'#1d4954':'#3a3156');
+ text(t,xx,yy-10,held[k]?ink:col,3,'center');note(battle?'Точнее':k==='ok'?'Действие':'Бег',xx,yy+r+13);
+ area(xx-r-3,yy-r-4,r*2+6,r*2+8,{key:k})
+ }
+}
+function drawWorld(){
+ let r=Rm(),p=zones[r.z],c=p[8],g=goal(),d=meta.blind?null:toward(r.id,g[1]);
+ if(!scene)scene=cache(240,280,()=>tileScene(r));
+ cx.save();cx.translate(0,48);cx.scale(1.5,1.5);cx.drawImage(scene,0,0);life(r,p);
+ for(let [x,y,w,h,a] of r.blocks)if(a==='~'){
+  for(let i=0;i<7;i++){let u=~~(x*16+((i*37+clock*8)%(16*w-7))),v=~~(y*16+4+(i*13)%(h*16-8));rect(u,v,4,1,'#9feaff88')}
+ }
+ if(r.id==='zero'||r.id==='secret'||r.id==='zenith')eye(120,32,35,clock);
+ for(let dir of Object.keys(r.ex)){
+ const [xx,yy]=portals[dir],x=xx*16+8,y=yy*16+8,lock=locked(r,dir),a=lock?pink:dir===d?gold:mint;
+ if(lock){rect(x-9,y-1,19,6,'#6b2243');for(let i=0;i<5;i++)rect(x-8+i*4,y-2,2,9,a)}
+ glow(x,y,18,a,.4);disk(x,y,8,ink);arrow(x,y,dir,a,1.6);if(dir===d)diamond(x,y+(dir==='s'?-13:13),3,gold)
+ }
+ let t=step?clamp(step.t/step.dur,0,1):0,px=~~(8+16*(S.x+(step?step.x-S.x:0)*t)),py=~~(13+16*(S.y+(step?step.y-S.y:0)*t));
+ let list=r.ents.filter(visible).map(e=>({e,y:e.y*16+12}));list.push({y:py});
+ for(let {e,y} of list.sort((a,b)=>a.y-b.y)){
+ if(!e){glow(px,py-7,24,mint,.09);disk(px,py,9,'#080921a4',.32);hero(px,py,S.dir,!!step);continue}
+ const x=e.x*16+8,sp=sprite(e.spr),s=e.t==='boss'?2:e.t==='foe'?1.4:1,bob=Math.round(Math.sin(clock*3+x)*1.4),z=e.t==='npc'||e.t==='foe'||e.t==='boss'||e.t==='frag'?bob:0;
+ const hue=e.t==='foe'?pink:e.t==='letter'||e.t==='save'||e.t==='loot'?gold:mint,highlight=g[0]===e.id&&!meta.blind;
+ disk(x,y,Math.floor(sp.width*s*.56),'#07051894',.38);
+ if(e.t!=='sign')glow(x,y-6,e.t==='save'?29:16,hue,e.t==='save'?.48:.22);
+ draw(e.spr,Math.round(x-sp.width*s/2),Math.round(y-sp.height*s+z),s);
+ let sy=Math.round(y-sp.height*s-7+bob);
+ if(highlight){diamond(x,sy,7,ink);diamond(x,sy,6,gold);rect(x-1,sy-3,2,4,ink);rect(x-1,sy+2,2,1,ink)}
+ else if(e.t==='foe'){arrow(x,sy,'s',pink,1)}
+ else if(e.t==='save'||e.t==='frag')star(x,sy,gold,2);
+ else if((e.t==='npc'||e.t==='sub')&&!flags()[e.id]){rect(x-5,sy-3,11,7,white);rect(x-2,sy+4,2,2,white);for(let j=-3;j<4;j+=3)rect(x+j,sy,1,1,ink)}
+ else if(e.t==='story'&&flags()[e.id])diamond(x,sy,2,mint)
+ }
+ for(let i=0;i<(r.z===6?72:25)*GFX.count;i++){
+ let x=~~(i*111+Math.sin(i+clock)*5+240)%240,y=~~((i*37+clock*(r.z===6?14+i%13:-(3+i%7)))%280+280)%280;
+ rect(x,y,1+(i%4===0?1:0),1,r.z===6?white:i%2?c:gold);if(i%6===0)glow(x,y,4,c,.4)
+ }
+ cx.restore();
+ area(0,48,360,420,tapWorld);
+ rect(0,0,360,49,ink);rect(0,48,360,1,p[7]);
+ font(roman[r.ch]+'   /   '+p[0],13,12,c,12);font(r.name,13,33,white,16);
+ heart(221,18,1.5);font(S.hp+'/'+maxhp(),237,18,white,14);
+ bar(214,32,76,5,S.hp/maxhp(),pink);
+ frameBox(306,5,44,38,line,'#1f2240');for(let i=0;i<3;i++)rect(319,17+6*i,18,2,white);area(300,0,60,48,pause);
+ rect(0,462,360,18,ink);rect(0,462,360,1,p[7]);
+ for(let i=0;i<7;i++)diamond(20+i*12,471,4,i<=r.ch?c:line);
+ font('◈  '+S.bits+' бит',182,471,gold,12,'center');font('Ключи  '+['keeper','toll','snowy'].filter(k=>flags()[k]).length+' / 3',346,471,dim,12,'right');
+ controls()
+}
+function dialogue(){
+ const a=D.items[D.i],w=a.who,n=D.n|0;
+ rect(0,0,360,640,'#07091b55');frameBox(10,397,340,228,lav,'#0a0e22');
+ for(let x of [17,343])for(let y of [404,618])diamond(x,y,2,white);
+ let sp=w?w[1]:'letter',pic=sprite(sp);glow(46,431,25,lav,.3);draw(sp,46-pic.width,Math.round(430-pic.height+Math.sin(clock*3)*1.4),2);
+ label(w?w[0]:'Запись',75,423,gold,2,'left',185);font((D.i+1)+' / '+D.items.length,326,430,dim,13,'right');
+ rect(26,455,308,1,line);let pos=n;
+ a.lines.forEach((s,i)=>{font(s.slice(0,Math.max(0,pos)),29,477+i*22,white,16);pos-=s.length});
+ if(n>=a.len){arrow(319,602+Math.sin(clock*5)*2,'s',mint);font('Далее',299,602,mint,13,'right')}else font('Коснись, чтобы показать текст',28,602,dim,13);
+ hits=[];area(0,0,360,640,advance)
+}
+function drawMap(m){
+ rect(0,0,360,640,'#080c20fb');mid('Схема линии',23,white,2);
+ const ch=m.i,r=Object.values(ROOMS).filter(r=>r.ch===ch),pos={[r[0].id]:[0,0]},q=[r[0]],g=goal();
+ for(let a of q)for(let [d,k] of Object.entries(a.ex)){
+ if(ROOMS[k].ch!==ch||pos[k])continue;let [x,y]=pos[a.id],[i,j]=dirs[d];pos[k]=[x+i,y+j];q.push(ROOMS[k])}
+ const xs=Object.values(pos).map(a=>a[0]),ys=Object.values(pos).map(a=>a[1]);
+ for(let k in pos){let [x,y]=pos[k];pos[k]=[180+(x-(Math.min(...xs)+Math.max(...xs))/2)*52,266+(y-(Math.min(...ys)+Math.max(...ys))/2)*42]}
+ label(roman[ch]+' · '+chapters[ch],180,63,gold,2,'center',260);
+ for(let i of [-1,1]){arrow(180+i*149,70,i===1?'e':'w',mint);area(154+i*149,44,52,53,()=>{m.i=(m.i+7+i)%7;m.room=null})}
+ for(let a of r)for(let [d,k] of Object.entries(a.ex)){
+ let [x,y]=pos[a.id],[u,v]=pos[k]||[x,y+(d==='s'?22:-22)];
+ if(pos[k])wire(x,y,u,v,0,S.seen[k]&&S.seen[a.id]?'#6890af':line,2);else arrow(u,v,d,mint);
+ if(locked(a,d))diamond((x+u)/2,(y+v)/2,3,pink)
+ }
+ for(let a of r){
+ let [x,y]=pos[a.id],me=S.room===a.id,target=a.id===g[1],light=a.ents.some(e=>e.t==='save'),c=me?mint:target?gold:S.seen[a.id]?dim:line;
+ frameBox(x-15,y-12,30,24,c,m.room===a.id?'#663f69':ink);
+ if(me)heart(x,y,1.5);else if(target)text('!',x,y-7,gold,2,'center');else if(light&&S.seen[a.id])star(x,y,gold,5);else diamond(x,y,4,c);
+ area(x-21,y-20,42,40,()=>m.room=a.id)
+ }
+ let id=m.room||(Rm().ch===ch?S.room:r[0].id);
+ font(ROOMS[id].name,180,450,white,16,'center');note('Сердце — ты    /    ! — цель    /    ✦ — фонарь',180,475);
+ frameBox(12,494,336,61,line,'#191d39');font(g[2],180,514,gold,15,'center');font('Гл. '+roman[ROOMS[g[1]].ch]+' · '+ROOMS[g[1]].name,180,537,dim,13,'center');
+ for(let i=0;i<2;i++){frameBox(12+172*i,572,164,48,mint);font(i?'К фонарям':'Назад',94+172*i,597,mint,15,'center');area(12+172*i,572,164,48,i?travel:back)}
+}
+function drawMenu(){
+ const m=menus.at(-1);hits=[];
+ if(m.map)return drawMap(m);
+ const isTitle=mode==='title'&&menus.length===1;
+ let l=m.items.length,sub=m.items.some(i=>i[2]),vis=Math.min(l,sub?6:8),row=isTitle?(l===5?42:48):sub?69:52,
+ start=clamp(m.i-3,0,l-vis),h=vis*row+74+(m.info?33:0),y=isTitle?414:Math.round((H-h)/2),x=isTitle?41:13,w=360-x*2;
+ if(!isTitle){
+ rect(0,0,W,H,'#050817bf');frameBox(x,y,w,h,lav);
+ label(m.title,x+19,y+23,gold,2,'left',m.sticky?w-34:w-70);
+ if(!m.sticky){text('X',x+w-26,y+23,dim,2,'center');area(x+w-54,y,54,51,back)}
+ if(m.info)font(m.info,180,y+58,mint,14,'center')
+ }
+ for(let j=0;j<vis;j++){
+ let i=j+start,[name,fn,desc]=m.items[i],active=m.i===i,c=active?mint:fn?white:dim,u=x+(isTitle?0:13),v=y+j*row+(isTitle?0:53+(m.info?31:0)),width=w-(isTitle?0:26),height=row-6;
+ frameBox(u,v,width,height,active?mint:line,active&&isTitle?mint:active?'#163440':'#161b36');
+ if(active){if(isTitle)arrow(u+23,v+height/2,'e',ink);else heart(u+21,v+height/2,1.4)}
+ let col=active&&isTitle?ink:c;
+ label(name,isTitle?180:u+40,Math.floor(v+height*.5-(desc?16:7)),col,2,isTitle?'center':'left',width-51);
+ if(desc)font(desc,u+40,v+height*.5+12,dim,13);
+ area(u,v-2,width,height+5,()=>select(i))
+ }
+ if(l>vis){
+ for(let i of [-1,1]){let x=180+47*i;frameBox(x-33,y+h+6,66,40,line);arrow(x,y+h+25,i<0?'n':'s',mint);area(x-33,y+h+5,66,45,()=>{m.i=clamp(m.i+i*(vis-1),0,l-1)})}
+ rect(x+w-8,y+51,2,vis*row,line);rect(x+w-8,y+51+(vis*row-27)*m.i/(l-1),2,27,mint);area(x+w-16,y+50,16,vis*row,(_,v)=>{m.i=clamp(Math.floor((v-y-50)*l/(vis*row)),0,l-1)})}
+ if(isTitle){let n=Object.keys(endings).filter(i=>meta.endings[i]).length;note(n?'Финалы  '+n+' / 5   ·   Линия 3301':'Главы I — VII   ·   Линия 3301',180,l>=5?631:615)}
+}
+function render(){
+ hits=[];cx.setTransform(scale33,0,0,scale33,0,0);cx.imageSmoothingEnabled=false;rect(0,0,W,H,ink);
+ if(mode==='title')drawTitle();
+ if(mode==='world'){if(ride)cabin();else drawWorld()}
+ if(mode==='battle')drawBattle();
+ if(mode==='over'){drawTitle();rect(0,0,W,H,'#0e071979')}
+ if(mode==='end'){
+ drawTitle();rect(0,0,W,H,'#090b20bc');let [t,sp]=endings[flags().ending];mid('ИТОГИ РЕЙСА',79,mint);const pic=sprite(sp);draw(sp,180-pic.width*3,200-pic.height*3,6);
+ label(t,180,282,gold,3);['Локации    '+count(S.seen)+' / 79','Помиловано    '+count(S.spared)+'     ·     Стёрто    '+count(S.dead),'Письма    '+mailCount()+' / 5     ·     Поручения    '+extra.filter(([k])=>flags()[k]).length+' / 7',duration(S.time)].forEach((s,i)=>font(s,180,346+i*31,white,16,'center'));
+ frameBox(51,532,258,55,mint);mid('В главное меню',552,mint);area(40,510,280,98,title)
+ }
+ if(Q){hits=[];drawQ()}
+ if(menus.length)drawMenu();
+ if(D)dialogue();
+ if(ttl>0&&!D){frameBox(13,52,334,41,gold);font(toast,180,73,white,14,'center')}
+}
+
+function tick(dt){
+ clock+=dt;ttl-=dt;
+ if(mode==='battle'||mode==='world')if(!menus.length)S.time+=dt;
+ if(D){let a=D.items[D.i],n=D.n|0;D.n=Math.min(a.len,D.n+dt*([0,39,78,1e5][meta.speed]||39));if(meta.speed!==3&&Math.floor(n/3)<Math.floor(D.n/3))SFX.type(a.who?.[2]||316)}
+ else if(!menus.length){if(Q)tickQ(dt);else if(mode==='world')update(dt);else if(mode==='battle')tickBattle(dt)}
+}
+const cadence={};let lastDraw=0,scale33=2;
+function frame(ts){
+ if(!isOpen)return;raf=requestAnimationFrame(frame);
+ if(GFX.paused){prev=0;return}
+ const idle=(menus.length&&mode!=='title'||D&&D.n>=D.items[D.i].len||Q&&Q.pos>=0||mode==='end');
+ cadence.idle=!!idle;if(idle&&ts-lastDraw<90){prev=ts;return}
+ if(!GFX.due(cadence,ts,true))return;
+ lastDraw=ts;let dt=prev?Math.min(.15,(ts-prev)/1000):.016;prev=ts;
+ const k=Math.max(1,Math.min(2,GFX.ratio));
+ if(k!==scale33){scale33=k;cv.width=360*k;cv.height=640*k;scene=null}
+ while(dt>0){let h=Math.min(dt,1/60);tick(h);dt-=h}render()
+}
+function press(k){
+ if(D){if(k==='ok'||k==='back')advance(k==='back');return}
+ if(menus.length){let m=menus.at(-1);if(m.map){if(k==='menu'||k==='back'||k==='map')back();else if(k==='ok')travel();else{m.i=(m.i+('nw'.includes(k)?6:1))%7;m.room=null}return}return menuKey(k)}
+ if(Q){if(k==='hint')Q.show=!Q.show;else if(k==='reset')puzzle(Q.id);else qkey(k);return}
+ if(mode==='world'){if(k==='menu')pause();else if(k==='map')mapOpen();else if(k==='ok')interact();else if(dirs[k]&&!step){autoPath=[];arrive=null;guard=0;walk(k)}}
+ else if(mode==='battle'){
+ if(B.state==='menu'){if(k==='ok')action(B.i);else if(dirs[k]){B.i^='ns'.includes(k)?2:1;SFX.move()}}
+ else if(B.state==='aim'&&k==='ok')strike()
+ }else if(mode==='end'&&k==='ok')title()
+}
+const keys={KeyZ:'ok',Enter:'ok',Space:'ok',KeyX:'back',Backspace:'back',ShiftLeft:'back',ShiftRight:'back',ArrowUp:'n',ArrowDown:'s',ArrowLeft:'w',ArrowRight:'e',KeyW:'n',KeyA:'w',KeyS:'s',KeyD:'e',Escape:'menu',KeyC:'menu',KeyM:'map',KeyH:'hint',KeyR:'reset'};
+function unlock(){if(sound&&(!ac||ac.state==='suspended'))audioInit()}
+function down(e){
+ if(GFX.paused||!isOpen||e.ctrlKey||e.metaKey||e.altKey)return;
+ e.stopImmediatePropagation();let k=keys[e.code];if(!k)return;e.preventDefault();unlock();if(e.repeat)return;
+ held[k]=true;press(k);if(isOpen)render()
+}
+addEventListener('keydown',down,true);
+addEventListener('keyup',e=>{if(isOpen){e.stopImmediatePropagation();held[keys[e.code]]=false}},true);
+let pointers=new Map();
+function point(e){let r=cv.getBoundingClientRect();return {x:(e.clientX-r.left)*360/r.width,y:(e.clientY-r.top)*640/r.height}}
+function pad(p){
+ let x=p.x-83,y=p.y-563,d=Math.hypot(x,y);
+ if(d<9*GFX.v.pad/100){joy=joyDir=null;return}
+ let k=Math.abs(x)>Math.abs(y)?x<0?'w':'e':y<0?'n':'s';
+ joy={x:x/d,y:y/d};if(k!==joyDir){autoPath=[];arrive=null;joyDir=k;if(mode==='world'&&!step&&!D&&!menus.length&&!Q){guard=0;walk(k)}}
+}
+function touch(e){
+ e.preventDefault();unlock();const p=point(e),{x,y}=p,id=e.pointerId;
+ try{cv.setPointerCapture(id)}catch(_){}
+ if(!D&&!menus.length&&!Q&&(mode==='world'||mode==='battle'&&B.state==='dodge')&&x<83+60*GFX.v.pad/100&&y>563-60*GFX.v.pad/100){pointers.set(id,{kind:'pad'});pad(p);return}
+ if(!D&&!menus.length&&mode==='battle'&&B.state==='dodge'&&y<480){pointers.set(id,{kind:'drag'});drag={x,y,dx:0,dy:0};return}
+ for(let i=hits.length-1;i>=0;i--){const a=hits[i];if(x>=a.x&&x<=a.x+a.w&&y>=a.y&&y<=a.y+a.h){
+ if(a.fn.key){let k=a.fn.key;held[k]=true;pointers.set(id,{kind:k});press(k)}
+ else if(D)advance();else a.fn(x,y);if(isOpen)render();return}}
+}
+function motion(e){const t=pointers.get(e.pointerId);if(!t)return;const p=point(e);if(t.kind==='pad'&&!D&&!menus.length&&!Q)pad(p);else if(t.kind==='drag'&&drag){drag.dx+=p.x-drag.x;drag.dy+=p.y-drag.y;drag.x=p.x;drag.y=p.y}}
+function release(e){let t=pointers.get(e.pointerId);if(!t)return;pointers.delete(e.pointerId);if(t.kind==='pad')joy=joyDir=null;else if(t.kind==='drag')drag=null;else held[t.kind]=false}
+function build(){
+ host=document.createElement('div');host.id='p33-rpg-host';host.style.cssText='position:fixed;inset:0;display:none;z-index:2147483646;isolation:isolate;touch-action:none;';root=host.attachShadow({mode:'open'});
+ root.innerHTML=`<style>:host{all:initial}section{box-sizing:border-box;position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 33%,#2f2154,#090b1d 55%,#060814);padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none}canvas{display:block;aspect-ratio:9/16;width:min(100%,56.25dvh);height:auto;max-width:100%;max-height:100%;object-fit:contain;image-rendering:pixelated;outline:none;touch-action:none;-webkit-tap-highlight-color:transparent;box-shadow:0 0 55px #050418}</style><section><canvas tabindex="0" width="720" height="1280" aria-label="Подслой. Последний рейс. Стрелки — движение, Enter — выбор, X — назад, M — карта, Escape — меню."></canvas></section>`;
+ document.body.append(host);cv=root.querySelector('canvas');cx=cv.getContext('2d');
+ for(const t of ['pointerdown','pointerup','pointermove','touchstart','click','contextmenu'])host.addEventListener(t,e=>{if(t==='contextmenu')e.preventDefault();e.stopPropagation()});
+ cv.addEventListener('pointerdown',touch);cv.addEventListener('pointermove',motion);for(const k of ['pointerup','pointercancel','lostpointercapture'])cv.addEventListener(k,release)
+}
+let restore;
+function open(){
+ if(isOpen)return;GFX.rpg=true;if(!host)build();let m=read('meta');if(m)meta={...meta,...m,endings:m.endings||{}};
+ sound=meta.sound!==false;const active=document.activeElement,ov=document.body.style.overflow;active?.blur();
+ const hidden=[...document.body.children].filter(el=>el!==host&&el.id!=='gfx33'&&el.id!=='meter33'&&!/^(SCRIPT|STYLE)$/.test(el.tagName)).map(el=>[el,el.style.visibility,el.inert]);
+ hidden.forEach(([el])=>{el.style.visibility='hidden';el.inert=true});document.body.style.overflow='hidden';
+ restore=()=>{hidden.forEach(([el,v,i])=>{el.style.visibility=v;el.inert=i});document.body.style.overflow=ov;active?.focus?.({preventScroll:true})};
+ window.SFX?.set?.('off');isOpen=true;host.style.display='block';cv.focus({preventScroll:true});track='';prev=0;
+ if(ac&&out)out.gain.value=sound?.5:0;mtimer=setInterval(()=>{if(ac?.state==='running')pump()},45);title();render();raf=requestAnimationFrame(frame)
+}
+function close(){if(!isOpen)return;if(solo)return title();if(mode==='world'&&!D)save();isOpen=false;clearInterval(mtimer);cancelAnimationFrame(raf);pointers.clear();ac?.suspend();reset();host.style.display='none';restore?.();GFX.rpg=false;dispatchEvent(new Event('lineResume'))}
+document.addEventListener('visibilitychange',()=>{if(!isOpen)return;stopMove();prev=0;pointers.clear();cancelAnimationFrame(raf);if(document.hidden){ac?.suspend();if(mode==='world'&&!D)save()}else{unlock();raf=requestAnimationFrame(frame)}});
+addEventListener('blur',()=>{if(isOpen){stopMove();pointers.clear()}});
+const cap=document.querySelector('header .cap');
+if(cap){
+ const bigger=document.createElement('style');bigger.textContent='header .cap{position:relative}header .cap::after{content:"";position:absolute;inset:-12px -4px;touch-action:manipulation}';document.head.append(bigger);
+ let timer=0;cap.style.userSelect=cap.style.webkitUserSelect=cap.style.webkitTouchCallout='none';cap.style.touchAction='manipulation';
+ const stop=()=>{clearTimeout(timer);cap.style.color='';cap.style.textShadow=''};
+ cap.addEventListener('pointerdown',e=>{if(e.button!==0)return;stop();timer=setTimeout(()=>{stop();open()},3300);cap.style.transition='color 3s,text-shadow 3s';cap.style.color='#b36bff';cap.style.textShadow='0 0 8px #b36bff'});
+ for(const t of ['pointerleave','pointerup','pointercancel'])cap.addEventListener(t,stop);cap.addEventListener('contextmenu',e=>e.preventDefault())
+}
+let ci=0;const code33=['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight'];
+addEventListener('keydown',e=>{if(isOpen||e.repeat||/INPUT|TEXTAREA|SELECT/.test(e.target?.tagName))return;ci=e.key===code33[ci]?ci+1:e.key===code33[0]?(ci===2?2:1):0;if(ci===8){ci=0;open()}});
+window.P33RPG={open,close,debug:()=>({mode,S,B,D,Q,ROOMS,FOES,press,enter,held})};
+// Линия VII. Под перроном проходит второй маршрут. Данные комнаты — только координаты и события.
+chapters.push('Радио тишины');roman.push('VII');
+Object.assign(SPR,{
+ reed:'.......yy.......|....hyyyyyyh....|...hTTyyyyTTh...|..hTTTccccTTTh..|..hTckkkkkkcTh..|..hTckyykykcTh..|..hTckkykykcTh..|...TccccccccT...|....TTTyyTTT....|...Tttcccc ttT...|..TcttTyyTttcT..|.TccTTTyyTTTccT.|.TcTttttttttTcT.|...TtttTTtttT...|....hhh..hhh....',
+ linn:'....p..y..p....|..ppppyy ypppp..|.pPpppffypppPp.|.ppfffffffffpp.|.pfffjffjjfffp.|.pfkkffffkkffp.|.pfkkffffkkffp.|.pffflfflfffpp.|.pPpfffffffppP.|ppppPyyyyyPpppp|pPppPpppppPppPp|.PPppp y ypppPP.|.pPpppppppppPp.|...PPPPPPPPP...|...kk.....kk...',
+ tube:'....cc....|...ciic...|..ciWWic..|..cibbic..|..cibbic..|..cibbic..|..ciyyic..|..ciyyic..|..ciiiic..|...yyyy...|...ooyo...|....oo....'.replaceAll('W','w')
+});
+WHO.reed=['КАМЫШ','reed',315];WHO.linn=['ЛИНА','linn',430];
+ITEMS.syrup={n:'ЛУННЫЙ МЁД',heal:36,d:'Тёплая банка. +36 HP.'};
+ITEMS.wave={n:'РАДИОПЛАЩ',def:4,d:'Ткань из радиоволн. Защита +4.'};
+const lowerNames=['Дежурный люк','Бюро пауз','Колодец частот','Сад антенн','Холодный эфир','Мастерская Лины','Мокрые рельсы','Плёночная бухта','Сухой аквариум','Будка связи','Узел гудков','Сторожевая рубка','Мост дикторов','Ящик нулевых дат','Бумажный город','Касса забытых слов','Синий коридор','Зал перевода','Час без стрелок','Двор приёмников','Тихий балкон','Сердце катушки','Пульт рассвета','Открытая студия'];
+const lowerTasks=[
+ ['reed','Спросить про помехи'],['post','Прочитать сводку'],['box','Поймать частоту'],['cat','Найти голос в саду'],
+ ['boat','Выловить катушку'],['linn','Отнести Лине плёнку'],['sign','Изучить расписание'],['term','Склеить запись'],
+ ['ray','Найти диктора'],['box','Включить передатчик'],['bell','Позвать смотрителя'],['chime','Встретить Перезвон'],
+ ['reed','Передать ответ'],['letter','Прочитать письмо'],['owl','Расспросить хранителя'],['post','Выбрать голос'],
+ ['echo','Узнать потерянный голос'],['term','Перевести шум'],['linn','Разбудить Лину'],['box','Соединить приёмники'],
+ ['nul','Поговорить с NULL'],['loom','Вернуть частоту'],['box','Выйти в эфир'],['linn','Завершить передачу']
+];
+const lines33=[
+ ['reed|Тише. Слышишь короткий вдох перед каждым объявлением? Диктор уже семнадцать лет пытается сказать одно слово.','reed|Я Камыш. Отвечаю за паузы. За эту у меня с каждым годом всё больше премия. Но я хотел бы наконец услышать конец.','Камыш вручает тебе наушник. Провод уходит к соседней будке.'],
+ ['«03:00. Поезд следует до…» Дальше идут пустые клетки. В одной кто-то нарисовал крохотную кровать.','Внизу карандашом: «Не будить диктора, пока она не досмотрит сон».'],
+ [],
+ ['cat|Я сплю на антенне, чтобы ловить чужие сны. Вчера снилось море. Сегодня — банка с надписью «Море».','Кот кашляет. Из пасти выпадает позывной Лины. Впервые ты слышишь голос за шумом.','linn|Пожалуйста, кто-нибудь, переверните кассету.'],
+ ['В воде плавает пустая катушка. Нитка тянется к другой, на другом берегу.','На прозрачной плёнке вместо дорожки звука — цепочка следов босых ног.'],
+ ['linn|Днём я объявляла станции. Ночью читала брату сказку по служебной связи. Он жил в конце линии и боялся, что поезд туда больше не придёт.','linn|Наутро меня сняли с эфира. Мой голос остался на кассете вместе с его ответом.','Лина снимает с запястья магнитную ленту. Одну сторону можно восстановить. Какую?'],
+ ['На мокром листе тридцать три отправления и одно прибытие. В графе «Опоздание» — семнадцать зим.','Ты выжимаешь воду. На ботинки выпадает слово «скоро».'],
+ [],
+ ['Скат показывает, как он слышит людей. У каждого вокруг горла тёплое пятно.','Вокруг горла Лины пятен два. Одно маленькое, как огонёк на антенне. Оно пульсирует отдельно.'],
+ [],
+ ['toll|У рубки сидит Перезвон. Долгие годы он возвращает на станцию все слова, которые считает слишком грустными.','toll|Он ничего не пропускает со словом «прощай». Даже если оно нужно, чтобы начать другую историю.'],
+ [],
+ ['reed|Хорошие новости. У нас наконец есть конец объявления! Плохие новости — оно произнесено детским голосом.','reed|В моих наушниках ребёнок говорит: «Я дождусь». Я ведь тоже когда-то так говорил.'],
+ ['«Сестрёнка, я больше не боюсь. Можешь не читать концовку. Если я не буду её знать, мы придумаем свою».','Подпись выведена тростинкой. От неё пахнет болотом и нагретой медью.'],
+ ['owl|Мальчик вырос, поменял имя и стал дежурить на линии. Сначала по вечерам, потом каждый день.','owl|Он следит, чтобы ни у кого больше не оборвалась связь. Даже когда давно пора положить трубку.'],
+ ['Автомат выдаёт чек длиной в километр. В нём все имена тех, кто когда-то не успел попрощаться.','На обратной стороне пустая строка. Под ней две прорези: «один голос» и «общий канал».'],
+ ['echo|Слышишь детский голос? Он всякий раз становится немного старше. В начале записи ему шесть, а сейчас он старше нас с тобой.','echo|Вдруг это мы с тобой застряли на одной ноте, а весь мир давно уехал?'],
+ [],
+ ['linn|Камыш?! Я водила его к пруду, когда он был маленький. Он никогда не отзывался на своё имя, пока я не назвала его в честь любимой травы.','linn|А теперь он стоит на том конце коридора. Как же я начну? Мне всё ещё кажется, что ему шесть.','me|Начни со сказки.'],
+ [],
+ ['nul|если передатчик включится, этот шум исчезнет. мне будет немного одиноко.','me|Иди сюда. Будем слушать вдвоём.','Впервые NULL не отворачивается. Вместе вы слышите, как в сердце катушки расправляет крылья Ткач.'],
+ [],
+ ['На пульте мигает кнопка прямого эфира. За стеклом две фигуры стоят спиной друг к другу.','reed|Я не умею разговаривать после такой длинной паузы.','linn|Тогда начну я. Жил-был мальчик, который умел ждать…'],
+ ['reed|…и однажды он решил, что дождался.','Тонкая лента останавливается. Лина открывает дверь. Брат с сестрой молча садятся на пороге и начинают сматывать плёнку.','У дежурного люка теперь горит огонь. К нему можно вернуться через карту.']
+];
+for(let [k,n,spr,hp,pat,seq,ans] of [
+ ['chime','Перезвон','reed',94,'ring beam bubbles wave','Прислушаться|Повторить|Убрать эхо|Попрощаться','Гул складывается в аккорд.|Ты подхватываешь нижний звук.|Между вами остаётся одна нота.|Он тихо отвечает: «До встречи».'],
+ ['loom','Ткач эфира','linn',142,'mirror stars void rails snow','Взять нить|Найти узел|Ослабить|Протянуть руку|Отпустить','Нить тянется к голосу Лины.|Узел в форме детского кулака.|Петля расходится, обнажая свет.|Он отдаёт тебе челнок.|Из приёмника доносится смех.']
+]){
+ const steps=seq.split('|');FOES[k]={n,spr,hp,pat:pat.split(' '),steps,lines:ans.split('|'),boss:true,need:steps.length,atk:5,bits:62};
+ bossIntro[k]=k==='loom'?['Ткач медленно сматывает разговоры в одну бесконечную катушку.','«Без меня всё это разлетится на отдельные голоса. Вы уверены, что хотите этого?»']:['«Плохие новости запрещены. Слишком хорошие тоже. После них особенно больно прощаться».'];
+ outcomes[k]=[k==='loom'?'Катушка открывается. Внутри маленький проигрыватель, на нём крутится пустая пластинка.':'Перезвон снимает с двери наушники. На секунду ты слышишь все голоса города.'];darkEnd[k]='На полу остаётся только оборванная лента.'
+}
+for(let [i,[kind,code]] of Object.entries({2:['seq','14231'],7:['lights','1285'],9:['dial','0301'],17:['seq','232413'],19:['lights','18704']})){
+ devices['u'+i]=[lowerNames[i],kind,code,'Линия связи восстановлена. На схеме загорается новая станция.']
+}
+for(let i=0;i<24;i++){
+ const k='u'+i,sp=lowerTasks[i][0],o=['chime','loom'].includes(sp)?{...boss(sp),spr:FOES[sp].spr}:obj(k,sp,7,8,'sub');
+ const a=[o];if(i%6===0||i===20)a.push(lamp(4,9));if([4,10,16,20].includes(i))a.push(shop(10,9));
+ if([1,6,12,18].includes(i))a.push(loot('jar'+i,'syrup',10,9));
+ room(k,lowerNames[i],[3,2,4,1,6,7,5,4,4,0,3,7,8,6,2,5,3,7,6,1,4,7,5,0][i],[0,1,2,4,5,9][i%6],...a);
+ ROOMS[k].ch=6;
+ if(i){const d=i%4===0?'s':(i>>2)%2?'w':'e';link('u'+(i-1)+' '+d+':'+k+':'+ROOMS['u'+(i-1)].ents[0].id)}
+}
+function reveal(){link('wake s:u0');scene=null}
+function hatch(){
+ say([ROOMS.wake.ents[2].msg,'На обратной стороне таблички отпечаталась решётка люка. Под ней слышен стук. Три коротких. Три коротких. Тишина. Один.'],()=>ask('Поднять решётку?',[['Спуститься к радио',()=>{flags().hatch=1;reveal();enter('u0',7,5)}],['Остаться здесь',()=>{}]]))
+}
+function subgoal(){
+ for(let i=0;i<24;i++){let k='u'+i,a=ROOMS[k].ents[0];if(!flags()[a.id])return [a.id,k,lowerTasks[i][1]]}
+ return ['light','u0','Вернись к люку или открой карту']
+}
+function underground(k){
+ const n=+k.slice(1),f=flags();if(f[k])return say([lines33[n].at(-1)||'Сигнал идёт ровно.']);
+ if(devices[k])return puzzle(k);
+ let finish=(txt)=>{f[k]=1;S.bits+=9;save();say([txt])};
+ say(lines33[n],()=>{
+ if(n===5)return ask('Что восстановить?',[
+ ['Сказку Лины',()=>{f.tape='story';S.hp=maxhp();finish('Голос возвращает силы. Лина вспоминает, как в конце сказки брат всегда придумывал ещё одну главу.')}],
+ ['Ответ брата',()=>{f.tape='boy';S.bits+=48;finish('Из динамика звучит «Я дождусь». Камыш отдаёт тебе накопленную премию. +48 бит.')}]
+ ]);
+ if(n===15)return ask('Кому дать слово?',[
+ ['Всем слушателям',()=>{f.signal='all';finish('Загораются сто окон. Если пощадишь Ткача и NULL, услышишь их снова на конечной.')}],
+ ['Только семье',()=>{f.signal='family';if(S.armor!=='eye')S.armor='wave';finish('Голоса остаются в семье. Тихая волна укутывает твои плечи и защищает от помех.')}]
+ ]);
+ if(n===23){f.radio=1;finish(f.tape==='boy'?'Ты возвращаешь Камышу запись его детского голоса. Вечером он отнесёт её домой.':'Каждый вечер Лина читает по радио сказку. У неё до сих пор нет последней главы.');return}
+ finish('На следующей двери гаснет красная лампа. +9 бит.')
+ })
+}
+function resolveLoom(kill){
+ if(kill)flags().signal='lost';save();say(kill?[darkEnd.loom,'Сеть замолкает. Передать можно только один голос.']:outcomes.loom)
+}
+function surprise(k){
+ if(Math.random()<.33){const heal=Math.random()<.5;if(heal)S.hp=Math.min(S.hp+7,maxhp());else S.bits+=12;
+ openings[k]=[heal?'Кот спрыгивает с трубы и оставляет тёплый пирожок. +7 HP.':'Из старого телефона сыплется сдача. Кто-то так и не решился позвонить. +12 бит.']}
+}
+endings.air=['Прямой эфир','reed',['Камыш поворачивает ручку. В каждое окно города приходит один и тот же вопрос. «Кто остался в вагоне?»','Сотни голосов выкрикивают разные ответы. Приёмник начинает смеяться. Даже NULL смеётся вместе с ним.','Лина подносит микрофон к открытому окну. Слышно, как шумит трава. Отец выходит к Мире.','В утренней сводке вместо расписания рейсов теперь передают истории пассажиров. Твою расскажут первой.']];
+
+if(solo)open()
+
+})();
+</script>
+</body></html>
